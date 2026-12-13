@@ -285,7 +285,9 @@ h2{font-size:clamp(1.65rem,2.9vw,2.3rem);font-weight:600;letter-spacing:-.015em;
 .pt p{font-size:.92rem;color:var(--soft)}
 
 /* ---------- TARJETAS (sin cajas: regla superior) ---------- */
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:44px 40px;margin-top:44px}
+.cols{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:44px 36px;margin-top:44px}
+@media(max-width:980px){ .cols{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media(max-width:600px){ .cols{grid-template-columns:1fr} }
 .col{border-top:2px solid var(--pri);padding-top:20px;display:flex;flex-direction:column;gap:10px;break-inside:avoid}
 .col .frame{margin-bottom:6px}
 .col .cat{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
@@ -296,8 +298,9 @@ h2{font-size:clamp(1.65rem,2.9vw,2.3rem);font-weight:600;letter-spacing:-.015em;
 .col .det p{font-size:.88rem}
 
 /* ---------- EQUIPO ---------- */
-.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:48px 32px;margin-top:48px}
-.member{text-align:center;break-inside:avoid}
+.team{display:flex;flex-wrap:wrap;justify-content:center;gap:48px 32px;margin-top:52px}
+.member{text-align:center;break-inside:avoid;flex:0 0 calc((100% - 96px)/4)}
+@media(max-width:980px){ .member{flex-basis:calc((100% - 64px)/3)} }
 .member .f-circle,.initials{width:128px;height:128px;margin:0 auto 18px}
 .initials{border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--pri);color:#fff;font-weight:500;font-size:1.7rem;letter-spacing:.04em}
 .member h3{font-size:.98rem;font-weight:600;color:var(--pri);line-height:1.35;text-wrap:balance}
@@ -616,6 +619,8 @@ function getPath(o, p){ return p.split(".").reduce((a,k)=>a==null?a:a[k], o); }
 function setPath(o, p, v){ const k=p.split("."); let x=o; for(let i=0;i<k.length-1;i++){ if(x[k[i]]==null) x[k[i]]={}; x=x[k[i]]; } x[k[k.length-1]]=v; }
 // Correos, teléfonos y URLs no se parten en dos renglones
 const nb = v => /@|^\+?\d[\d\s]+$|^[\w-]+\.[a-z]{2,}/i.test(String(v)) ? `<span class="nb">${esc(v)}</span>` : esc(v);
+// Palabras con guion (Clavien-Dindo, Martini-Klinik) no se parten entre renglones
+const tx = s => esc(s).replace(/([A-Za-zÀ-ÿ0-9]+(?:-[A-Za-zÀ-ÿ0-9]+)+)/g, '<span class="nb">$1</span>');
 function frame(src, forma, alt){ const s = rf(src); return s ? `<div class="frame ${forma}"><img src="${esc(s)}" alt="${esc(alt||"")}"></div>` : ""; }
 function cab(n, txt){ return `<div class="sh">${n?`<span class="num">${String(n).padStart(2,"0")}</span>`:""}<span class="bar"></span>${txt?`<span class="eb">${esc(txt)}</span>`:""}</div>`; }
 function paleta(){ const p = (DATA.general && DATA.general.paleta) || {}; return Object.assign({}, PALETAS["Azul clínico"], p); }
@@ -675,16 +680,18 @@ const ext = u => /^https?:/.test(u||"") ? ' target="_blank" rel="noopener"' : ""
 const botones = arr => (arr||[]).length ? `<div class="btns no-print">${arr.map((b,i)=> i===0
   ? `<a class="btn" href="${esc(b.url)}"${ext(b.url)}>${esc(b.texto)}</a>`
   : `<a class="lnk" href="${esc(b.url)}"${ext(b.url)}>${esc(b.texto)} →</a>`).join("")}</div>` : "";
-const cifras = arr => (arr||[]).length ? `<div class="stats">${arr.map(x=>`<div class="stat"><b>${esc(x.valor)}</b><span>${esc(x.label)}</span></div>`).join("")}</div>` : "";
-const puntos = arr => (arr||[]).length ? `<div class="pts">${arr.map(i=>`<div class="pt"><h3>${esc(i.titulo)}</h3><p>${esc(i.texto)}</p></div>`).join("")}</div>` : "";
+const cifras = arr => (arr||[]).length ? `<div class="stats">${arr.map(x=>`<div class="stat"><b>${esc(x.valor)}</b><span>${tx(x.label)}</span></div>`).join("")}</div>` : "";
+const puntos = arr => (arr||[]).length ? `<div class="pts">${arr.map(i=>`<div class="pt"><h3>${tx(i.titulo)}</h3><p>${tx(i.texto)}</p></div>`).join("")}</div>` : "";
 
+// Columnas sin huérfanos: 4 → 4, 5 → 3, 6 → 3, 7/8 → 4
+const ncols = n => n <= 4 ? Math.max(n,1) : (n % 3 === 0 ? 3 : n % 4 === 0 ? 4 : (n % 3 > n % 4 ? 3 : 4));
 const RENDER = {
   hero(s){
     const img = rf(s.imagen);
     return `<div class="hero-grid ${img?"":"solo"}"><div>
         ${s.etiqueta ? `<div class="eb">${esc(s.etiqueta)}</div>` : ""}
         <h1>${esc(s.titulo)}</h1>
-        ${s.texto ? `<p class="lead">${esc(s.texto)}</p>` : ""}
+        ${s.texto ? `<p class="lead">${tx(s.texto)}</p>` : ""}
         ${(s.chips||[]).length ? `<div class="tags">${s.chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>` : ""}
         ${botones(s.botones)}
       </div>${img ? `<div class="hero-img">${frame(s.imagen,"f-free","")}</div>` : ""}</div>
@@ -693,53 +700,53 @@ const RENDER = {
   texto(s,n){
     const img = rf(s.imagen);
     return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>
-      <div class="${img?"two":""}"><div>${s.parrafo?`<p class="lead">${esc(s.parrafo)}</p>`:""}</div>${img?frame(s.imagen,"f-16x10",""):""}</div>
+      <div class="${img?"two":""}"><div>${s.parrafo?`<p class="lead">${tx(s.parrafo)}</p>`:""}</div>${img?frame(s.imagen,"f-16x10",""):""}</div>
       ${puntos(s.items)}`;
   },
   tarjetas(s,n){
-    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.subtitulo?`<p class="lead">${esc(s.subtitulo)}</p>`:""}
-      <div class="cols">${(s.items||[]).map(c=>`<div class="col">
+    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.subtitulo?`<p class="lead">${tx(s.subtitulo)}</p>`:""}
+      <div class="cols" style="--n:${ncols((s.items||[]).length)}">${(s.items||[]).map(c=>`<div class="col">
         ${frame(c.imagen,"f-16x10","")}
         ${c.categoria?`<div class="cat">${esc(c.categoria)}</div>`:""}
-        ${c.titulo?`<h3>${esc(c.titulo)}</h3>`:""}
-        ${c.texto?`<p>${esc(c.texto)}</p>`:""}
-        ${c.detalle?`<div class="det">${c.detalleTitulo?`<small>${esc(c.detalleTitulo)}</small>`:""}<p>${esc(c.detalle)}</p></div>`:""}
+        ${c.titulo?`<h3>${tx(c.titulo)}</h3>`:""}
+        ${c.texto?`<p>${tx(c.texto)}</p>`:""}
+        ${c.detalle?`<div class="det">${c.detalleTitulo?`<small>${esc(c.detalleTitulo)}</small>`:""}<p>${tx(c.detalle)}</p></div>`:""}
       </div>`).join("")}</div>`;
   },
   equipo(s,n){
-    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.subtitulo?`<p class="lead">${esc(s.subtitulo)}</p>`:""}
+    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.subtitulo?`<p class="lead">${tx(s.subtitulo)}</p>`:""}
       <div class="team">${(s.items||[]).map(m=>`<div class="member">
         ${rf(m.foto) ? frame(m.foto,"f-circle",m.nombre) : `<div class="initials">${esc(m.iniciales || ini(m.nombre))}</div>`}
         <h3>${esc(m.nombre)}</h3>
-        ${m.cargo?`<div class="cargo">${esc(m.cargo)}</div>`:""}
-        ${m.area?`<div class="area">${esc(m.area)}</div>`:""}
+        ${m.cargo?`<div class="cargo">${tx(m.cargo)}</div>`:""}
+        ${m.area?`<div class="area">${tx(m.area)}</div>`:""}
         ${(m.links||[]).length?`<div class="ml no-print">${m.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.texto)}</a>`).join("")}</div>`:""}
       </div>`).join("")}</div>`;
   },
   lista(s,n){
-    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.subtitulo?`<p class="lead">${esc(s.subtitulo)}</p>`:""}
+    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.subtitulo?`<p class="lead">${tx(s.subtitulo)}</p>`:""}
       <div class="rows">${(s.items||[]).map(i=>{ const im = rf(i.imagen);
-        return `<div class="row ${im?"img":""}">${im?frame(i.imagen,"f-16x10",""):""}<div><h3>${esc(i.titulo)}</h3>${i.subtitulo?`<div class="who">${esc(i.subtitulo)}</div>`:""}</div><p>${esc(i.texto)}</p></div>`; }).join("")}</div>`;
+        return `<div class="row ${im?"img":""}">${im?frame(i.imagen,"f-16x10",""):""}<div><h3>${tx(i.titulo)}</h3>${i.subtitulo?`<div class="who">${tx(i.subtitulo)}</div>`:""}</div><p>${tx(i.texto)}</p></div>`; }).join("")}</div>`;
   },
   acordeon(s,n){
-    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.parrafo?`<p class="lead">${esc(s.parrafo)}</p>`:""}
-      <div class="acc">${(s.items||[]).map((i,k)=>`<details${k===0?" open":""}><summary>${i.codigo?`<code>${esc(i.codigo)}</code>`:""}<span>${esc(i.titulo)}</span></summary><p>${esc(i.texto)}</p></details>`).join("")}</div>`;
+    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.parrafo?`<p class="lead">${tx(s.parrafo)}</p>`:""}
+      <div class="acc">${(s.items||[]).map((i,k)=>`<details${k===0?" open":""}><summary>${i.codigo?`<code>${esc(i.codigo)}</code>`:""}<span>${tx(i.titulo)}</span></summary><p>${tx(i.texto)}</p></details>`).join("")}</div>`;
   },
   metricas(s,n){
     const b = s.boton || {};
-    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.parrafo?`<p class="lead">${esc(s.parrafo)}</p>`:""}
+    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.parrafo?`<p class="lead">${tx(s.parrafo)}</p>`:""}
       ${cifras(s.stats)}${puntos(s.items)}
       ${rf(s.imagen)?`<div class="met-img">${frame(s.imagen,"f-free","")}</div>`:""}
       ${b.texto?`<div class="btns no-print"><a class="lnk" href="${esc(b.url)}"${ext(b.url)}>${esc(b.texto)} →</a></div>`:""}`;
   },
   tabla(s,n){
     const cols = s.columnas || [];
-    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.parrafo?`<p class="lead">${esc(s.parrafo)}</p>`:""}
+    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.parrafo?`<p class="lead">${tx(s.parrafo)}</p>`:""}
       <div class="tbl-wrap"><table class="tbl"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead>
-      <tbody>${(s.filas||[]).map(f=>`<tr>${cols.map((_,k)=>`<td>${esc(f[k]||"")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      <tbody>${(s.filas||[]).map(f=>`<tr>${cols.map((_,k)=>`<td>${tx(f[k]||"")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   },
   contacto(s,n){
-    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.parrafo?`<p class="lead">${esc(s.parrafo)}</p>`:""}
+    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.parrafo?`<p class="lead">${tx(s.parrafo)}</p>`:""}
       <div class="dl">${(s.datos||[]).map(d=>`<div><small>${esc(d.label)}</small><div>${d.url?`<a href="${esc(d.url)}"${ext(d.url)}>${nb(d.valor)}</a>`:nb(d.valor)}</div></div>`).join("")}</div>
       ${botones(s.botones)}`;
   }
