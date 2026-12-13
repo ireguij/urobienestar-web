@@ -501,6 +501,9 @@ function frame(src, forma, alt){
   const s = rf(src); if (!s) return "";
   return `<div class="frame ${forma}"><img src="${esc(s)}" alt="${esc(alt||"")}" loading="eager"></div>`;
 }
+// Firestore no admite listas dentro de listas: las filas de tabla se guardan como {c:[...]}
+function aFirestore(o){ (o.secciones||[]).forEach(s => { if (Array.isArray(s.filas)) s.filas = s.filas.map(f => Array.isArray(f) ? { c: f } : f); }); return o; }
+function deFirestore(o){ (o.secciones||[]).forEach(s => { if (Array.isArray(s.filas)) s.filas = s.filas.map(f => (f && Array.isArray(f.c)) ? f.c : (Array.isArray(f) ? f : [])); }); return o; }
 function eyebrow(n, txt){ return txt ? `<div class="eyebrow">${n ? String(n).padStart(2,"0")+" · " : ""}${esc(txt)}</div>` : ""; }
 
 /* ============================ TIPOS DE SECCIÓN ============================
@@ -674,7 +677,7 @@ async function initFirebase(){
     fb = { db: fsM.getFirestore(app), auth: authM.getAuth(app), ...fsM, ...authM };
     const qs = await fb.getDocs(fb.collection(fb.db, COLECCION));
     qs.forEach(d => {
-      if (d.id === "data") DATA = d.data();
+      if (d.id === "data") DATA = deFirestore(d.data());
       else if (d.id.startsWith("img_")) IMG[d.id] = d.data().data;
     });
     render();
@@ -893,7 +896,7 @@ window.guardar = async function(){
     if (configurado) {
       if (!fb || !usuario) throw new Error("sesión no iniciada");
       await Promise.all(Object.entries(nuevas).map(([id, d]) => fb.setDoc(fb.doc(fb.db, COLECCION, id), { data: d })));
-      await fb.setDoc(fb.doc(fb.db, COLECCION, "data"), limpio);
+      await fb.setDoc(fb.doc(fb.db, COLECCION, "data"), aFirestore(clonar(limpio)));
       Object.keys(IMG).forEach(id => { if (!usadas.has(id)) { fb.deleteDoc(fb.doc(fb.db, COLECCION, id)).catch(()=>{}); } });
     }
     Object.assign(IMG, nuevas);
