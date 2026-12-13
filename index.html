@@ -877,20 +877,55 @@ window.exportarPDF = function(modo){
 };
 
 /* ============================ FIREBASE ============================ */
+/* Lectura pública por la API REST de Firestore: una petición HTTPS simple que
+   funciona en cualquier celular (Safari iOS, bloqueadores, redes móviles).
+   La librería completa de Firebase solo se usa para el acceso de administrador. */
+function decVal(v){
+  if (v == null) return null;
+  if ("stringValue" in v) return v.stringValue;
+  if ("integerValue" in v) return Number(v.integerValue);
+  if ("doubleValue" in v) return v.doubleValue;
+  if ("booleanValue" in v) return v.booleanValue;
+  if ("nullValue" in v) return null;
+  if ("timestampValue" in v) return v.timestampValue;
+  if ("mapValue" in v) return decMap(v.mapValue.fields || {});
+  if ("arrayValue" in v) return (v.arrayValue.values || []).map(decVal);
+  return null;
+}
+function decMap(f){ const o = {}; for (const k in f) o[k] = decVal(f[k]); return o; }
+async function leerPublico(){
+  const base = `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/${COLECCION}?pageSize=300&key=${FIREBASE_CONFIG.apiKey}`;
+  let token = "", docs = [];
+  do {
+    const r = await fetch(base + (token ? "&pageToken=" + encodeURIComponent(token) : ""), { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json(); docs = docs.concat(j.documents || []); token = j.nextPageToken || "";
+  } while (token);
+  docs.forEach(d => {
+    const id = d.name.split("/").pop(), o = decMap(d.fields || {});
+    if (id === "data") DATA = migrar(deFirestore(o));
+    else if (id.startsWith("img_")) IMG[id] = o.data;
+  });
+}
 async function initFirebase(){
   if (!configurado) return;
+  let cargado = false;
+  try { await leerPublico(); cargado = true; render(); }
+  catch(e) { console.warn("Lectura REST falló; se intenta con la librería de Firebase.", e); }
   try {
     const appM  = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
     const fsM   = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
     const authM = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
     const app = appM.initializeApp(FIREBASE_CONFIG);
     fb = { db: fsM.getFirestore(app), auth: authM.getAuth(app), ...fsM, ...authM };
-    const qs = await fb.getDocs(fb.collection(fb.db, COLECCION));
-    qs.forEach(d => {
-      if (d.id === "data") DATA = migrar(deFirestore(d.data()));
-      else if (d.id.startsWith("img_")) IMG[d.id] = d.data().data;
-    });
-    render();
+    if (!cargado) {
+      const qs = await fb.getDocs(fb.collection(fb.db, COLECCION));
+      qs.forEach(d => {
+        if (d.id === "data") DATA = migrar(deFirestore(d.data()));
+        else if (d.id.startsWith("img_")) IMG[d.id] = d.data().data;
+      });
+      render();
+    }
     fb.onAuthStateChanged(fb.auth, u => {
       usuario = u;
       document.getElementById("adminbar").classList.toggle("open", !!u);
