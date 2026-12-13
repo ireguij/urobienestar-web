@@ -253,6 +253,7 @@ h2{font-size:clamp(1.65rem,2.9vw,2.3rem);font-weight:600;letter-spacing:-.015em;
 .frame{overflow:hidden;position:relative;background:var(--tint)}
 .frame img{width:100%;height:100%;object-fit:cover;object-position:center}
 .f-16x10{aspect-ratio:16/10;border-radius:4px}
+.f-16x9{aspect-ratio:16/9;border-radius:6px}
 .f-circle{aspect-ratio:1/1;border-radius:50%}
 .f-free{background:transparent}
 .f-free img{object-fit:contain;height:auto}
@@ -267,7 +268,21 @@ h2{font-size:clamp(1.65rem,2.9vw,2.3rem);font-weight:600;letter-spacing:-.015em;
 .tags{margin-top:26px;display:flex;flex-wrap:wrap;gap:6px 0;font-size:.86rem;font-weight:500;color:var(--pri)}
 .tags span{white-space:nowrap}
 .tags span:not(:last-child)::after{content:"·";color:var(--acc);margin:0 12px;font-weight:600}
-.hero-img .frame{max-height:420px}
+.hero-img .frame{max-height:460px}
+.hero-wide{margin-top:56px}
+.hero-wide .frame{box-shadow:0 24px 60px -30px rgba(15,23,42,.45)}
+/* portada con foto de fondo */
+.hero.hero-foto{position:relative;min-height:min(88vh,780px);display:flex;align-items:flex-end;padding:140px 0 64px;
+  background:linear-gradient(180deg,rgba(8,15,30,.15) 0%,rgba(8,15,30,.55) 45%,rgba(8,15,30,.88) 100%),var(--foto) center/cover no-repeat}
+.hero.hero-foto .wrap{width:100%}
+.hero-foto h1,.hero-foto .tags,.hero-foto .stat b{color:#fff}
+.hero-foto .eb{color:#fff;opacity:.85}
+.hero-foto .lead,.hero-foto .stat span{color:rgba(255,255,255,.82)}
+.hero-foto .tags span:not(:last-child)::after{color:rgba(255,255,255,.6)}
+.hero-foto .btn{background:#fff;color:var(--pri)}
+.hero-foto .lnk{color:#fff;border-color:rgba(255,255,255,.7)}
+.hero-foto .stats{border-top-color:rgba(255,255,255,.28)}
+.hero-foto .stat + .stat{border-left-color:rgba(255,255,255,.28)}
 
 /* cifras: sin recuadros, separadas por línea fina */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:64px;border-top:1px solid var(--line)}
@@ -308,7 +323,25 @@ h2{font-size:clamp(1.65rem,2.9vw,2.3rem);font-weight:600;letter-spacing:-.015em;
 .member .area{font-size:.8rem;color:var(--soft);margin-top:6px;text-wrap:balance}
 .member .ml{margin-top:8px;font-size:.8rem;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
+/* ---------- FILAS DE VALOR (sección 2) ---------- */
+.vrows{margin-top:48px;border-top:1px solid var(--line)}
+.vrow{display:grid;grid-template-columns:84px minmax(0,1.25fr) minmax(0,1fr);gap:40px;padding:38px 0;border-bottom:1px solid var(--line);align-items:start;break-inside:avoid}
+.vnum{font-size:2.6rem;font-weight:300;line-height:1;color:var(--acc);letter-spacing:-.02em}
+.vmain .frame{margin-bottom:14px;max-width:420px}
+.vmain .cat{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.vmain h3{font-size:1.22rem;font-weight:600;color:var(--pri);line-height:1.3;margin-bottom:10px;text-wrap:balance}
+.vmain p{color:var(--soft);font-size:.95rem;max-width:58ch}
+.vres{background:#fff;border-left:3px solid var(--acc);padding:20px 24px;border-radius:0 6px 6px 0}
+.sec:not(.alt) .vres{background:var(--tint)}
+.vres small{display:block;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--pri);margin-bottom:6px}
+.vres p{font-size:.92rem;color:var(--ink)}
+
 /* ---------- LISTA (filas con línea divisoria) ---------- */
+.rhead{display:flex;gap:18px;align-items:flex-start}
+.avs{display:flex;flex-shrink:0;padding-left:10px}
+.av{width:54px;height:54px;border-radius:50%;overflow:hidden;border:3px solid #fff;margin-left:-10px;background:var(--pri);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:500;box-shadow:0 2px 6px rgba(15,23,42,.12);flex-shrink:0}
+.sec.alt .av{border-color:var(--tint)}
+.av img{width:100%;height:100%;object-fit:cover}
 .rows{margin-top:40px;border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;padding:28px 0;border-bottom:1px solid var(--line);break-inside:avoid}
 .row.img{grid-template-columns:200px minmax(0,1fr) minmax(0,1.3fr)}
@@ -363,6 +396,9 @@ footer{background:var(--pri);color:rgba(255,255,255,.78);padding:40px 0;font-siz
   .hero-grid,.two{grid-template-columns:1fr;gap:36px}
   .pts{grid-template-columns:1fr}
   .row,.row.img{grid-template-columns:1fr;gap:10px}
+  .vrow{grid-template-columns:1fr;gap:14px;padding:30px 0}
+  .vnum{font-size:2rem}
+  .hero.hero-foto{min-height:auto;padding:120px 0 48px}
   .row.img .frame{max-width:320px}
   .links{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;padding:20px 22px;border-bottom:1px solid var(--line);gap:14px}
   .links.open{display:flex}
@@ -480,6 +516,14 @@ footer{background:var(--pri);color:rgba(255,255,255,.78);padding:40px 0;font-siz
   .hero h1{font-size:28pt;max-width:none}
   .hero .lead{font-size:12pt}
   .hero-img .frame{max-height:80mm}
+  .hero.hero-foto{background:linear-gradient(180deg,rgba(8,15,30,.15) 0%,rgba(8,15,30,.6) 45%,rgba(8,15,30,.9) 100%),var(--foto) center/cover no-repeat!important;justify-content:flex-end}
+  .hero-wide{margin-top:8mm}.hero-wide .frame{box-shadow:none;max-height:95mm}
+  .vrows{margin-top:5mm}
+  .vrow{grid-template-columns:14mm minmax(0,1.25fr) minmax(0,1fr);gap:6mm;padding:5mm 0}
+  .vnum{font-size:20pt}
+  .vmain h3{font-size:11.5pt}
+  .vres{padding:3.5mm 4.5mm}
+  .av{width:11mm;height:11mm;border-width:2px;font-size:7pt}
   .stats{margin-top:12mm}
   .stat b{font-size:15pt}
   /* rejillas fijas para que nada cambie de tamaño */
@@ -497,6 +541,7 @@ footer{background:var(--pri);color:rgba(255,255,255,.78);padding:40px 0;font-siz
   .member .f-circle,.initials{width:26mm;height:26mm;margin-bottom:3mm}
   .initials{font-size:12pt}
   .row{padding:4mm 0;gap:7mm;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+  .rhead{gap:4mm}
   .row.img{grid-template-columns:38mm 1fr 1.3fr}
   .f-16x10{width:100%}
   .dl{grid-template-columns:repeat(3,1fr);gap:5mm 8mm;margin-top:6mm}
@@ -523,6 +568,8 @@ footer{background:var(--pri);color:rgba(255,255,255,.78);padding:40px 0;font-siz
   body.print-h .rows{display:grid;grid-template-columns:1fr 1fr;column-gap:10mm}
   body.print-h .row,body.print-h .row.img{grid-template-columns:1fr;gap:1mm;padding:2.5mm 0}
   body.print-h .row.img .frame{display:none}
+  body.print-h .vrow{padding:3mm 0}
+  body.print-h .hero.hero-foto{min-height:166mm}
 }
 </style>
 </head>
@@ -654,14 +701,16 @@ const TIPOS = {
     campos: [["etiqueta","text","Línea superior"],["titulo","area","Título principal"],["texto","area","Texto"],["chips","lines","Procedimientos destacados (uno por línea)"],
       ["botones","items","Botones",[["texto","text","Texto"],["url","text","Enlace"]]],
       ["stats","items","Cifras",[["valor","text","Valor"],["label","text","Descripción"]]],
-      ["imagen","img","Imagen o logo (derecha)","f-free"]],
-    nuevo: () => ({ etiqueta:"", titulo:"Nuevo título", texto:"", chips:[], botones:[], stats:[], imagen:"" }) },
+      ["imagen","img","Foto del equipo","f-16x9"],
+      ["fotoModo","select","Ubicación de la foto",[["fondo","De fondo, a pantalla completa"],["debajo","Debajo del título, a todo el ancho"],["lado","Al lado del título"]]]],
+    nuevo: () => ({ etiqueta:"", titulo:"Nuevo título", texto:"", chips:[], botones:[], stats:[], imagen:"", fotoModo:"fondo" }) },
   texto: { nombre: "Texto con puntos numerados",
     campos: [["etiqueta","text","Etiqueta"],["titulo","text","Título"],["parrafo","area","Párrafo"],
       ["items","items","Puntos",[["titulo","text","Título"],["texto","area","Texto"]]],["imagen","img","Imagen (derecha)","f-16x10"]],
     nuevo: () => ({ etiqueta:"Nueva sección", titulo:"Título", parrafo:"", items:[], imagen:"" }) },
   tarjetas: { nombre: "Columnas destacadas",
     campos: [["etiqueta","text","Etiqueta"],["titulo","text","Título"],["subtitulo","area","Texto introductorio"],
+      ["estilo","select","Diseño",[["auto","Automático (filas si hay nota destacada)"],["filas","Filas numeradas con resultado a la derecha"],["columnas","Columnas"]]],
       ["items","items","Columnas",[["imagen","img","Imagen","f-16x10"],["categoria","text","Categoría"],["titulo","text","Título"],["texto","area","Texto"],["detalleTitulo","text","Título de la nota"],["detalle","area","Nota destacada"]]]],
     nuevo: () => ({ etiqueta:"Nueva sección", titulo:"Título", subtitulo:"", items:[] }) },
   equipo: { nombre: "Equipo (fotos en círculo)",
@@ -670,7 +719,8 @@ const TIPOS = {
     nuevo: () => ({ etiqueta:"Equipo", titulo:"Título", subtitulo:"", items:[] }) },
   lista: { nombre: "Lista de servicios o divisiones",
     campos: [["etiqueta","text","Etiqueta"],["titulo","text","Título"],["subtitulo","area","Texto introductorio"],
-      ["items","items","Filas",[["imagen","img","Imagen (opcional)","f-16x10"],["titulo","text","Título"],["subtitulo","text","Responsables"],["texto","area","Descripción"]]]],
+      ["fotos","select","Fotos de los responsables",[["si","Mostrar las fotos del equipo junto a cada fila"],["no","No mostrar"]]],
+      ["items","items","Filas",[["imagen","img","Imagen (opcional)","f-16x10"],["titulo","text","Título"],["subtitulo","text","Responsables (escriba los nombres como en la sección Equipo)"],["texto","area","Descripción"]]]],
     nuevo: () => ({ etiqueta:"Servicios", titulo:"Título", subtitulo:"", items:[] }) },
   acordeon: { nombre: "Desplegables",
     campos: [["etiqueta","text","Etiqueta"],["titulo","text","Título"],["parrafo","area","Párrafo"],
@@ -700,18 +750,30 @@ const botones = arr => (arr||[]).length ? `<div class="btns no-print">${arr.map(
 const cifras = arr => (arr||[]).length ? `<div class="stats">${arr.map(x=>`<div class="stat"><b>${esc(x.valor)}</b><span>${tx(x.label)}</span></div>`).join("")}</div>` : "";
 const puntos = arr => (arr||[]).length ? `<div class="pts">${arr.map(i=>`<div class="pt"><h3>${tx(i.titulo)}</h3><p>${tx(i.texto)}</p></div>`).join("")}</div>` : "";
 
+// Personas del equipo (para mostrar sus fotos en otras secciones)
+const norm = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+function miembros(){ const eq = (DATA.secciones||[]).find(s => s.tipo === "equipo"); return eq ? (eq.items||[]) : []; }
+function personasEn(texto){
+  const t = norm(texto);
+  return miembros().filter(m => { const n = norm(String(m.nombre||"").split(",")[0]); return n && t.includes(n); })
+    .sort((a,b) => t.indexOf(norm(String(a.nombre).split(",")[0])) - t.indexOf(norm(String(b.nombre).split(",")[0])));
+}
+const avatar = m => rf(m.foto) ? `<span class="av" title="${esc(m.nombre)}"><img src="${esc(rf(m.foto))}" alt="${esc(m.nombre)}"></span>`
+  : `<span class="av ini" title="${esc(m.nombre)}">${esc(m.iniciales || ini(m.nombre))}</span>`;
 // Columnas sin huérfanos: 4 → 4, 5 → 3, 6 → 3, 7/8 → 4
 const ncols = n => n <= 4 ? Math.max(n,1) : (n % 3 === 0 ? 3 : n % 4 === 0 ? 4 : (n % 3 > n % 4 ? 3 : 4));
 const RENDER = {
   hero(s){
-    const img = rf(s.imagen);
-    return `<div class="hero-grid ${img?"":"solo"}"><div>
+    const img = rf(s.imagen), modo = s.fotoModo || "fondo";
+    const lado = img && modo === "lado", debajo = img && modo === "debajo";
+    return `<div class="hero-grid ${lado?"":"solo"}"><div>
         ${s.etiqueta ? `<div class="eb">${esc(s.etiqueta)}</div>` : ""}
         <h1>${esc(s.titulo)}</h1>
         ${s.texto ? `<p class="lead">${tx(s.texto)}</p>` : ""}
         ${(s.chips||[]).length ? `<div class="tags">${s.chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>` : ""}
         ${botones(s.botones)}
-      </div>${img ? `<div class="hero-img">${frame(s.imagen,"f-free","")}</div>` : ""}</div>
+      </div>${lado ? `<div class="hero-img">${frame(s.imagen,"f-16x9","Equipo")}</div>` : ""}</div>
+      ${debajo ? `<div class="hero-wide">${frame(s.imagen,"f-16x9","Equipo")}</div>` : ""}
       ${cifras(s.stats)}`;
   },
   texto(s,n){
@@ -721,6 +783,14 @@ const RENDER = {
       ${puntos(s.items)}`;
   },
   tarjetas(s,n){
+    const items = s.items || [], est = s.estilo || "auto";
+    const filas = est === "filas" || (est === "auto" && items.some(c => c.detalle));
+    if (filas) return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.subtitulo?`<p class="lead">${tx(s.subtitulo)}</p>`:""}
+      <div class="vrows">${items.map((c,k)=>`<div class="vrow">
+        <div class="vnum">${String(k+1).padStart(2,"0")}</div>
+        <div class="vmain">${frame(c.imagen,"f-16x10","")}${c.categoria?`<div class="cat">${esc(c.categoria)}</div>`:""}${c.titulo?`<h3>${tx(c.titulo)}</h3>`:""}${c.texto?`<p>${tx(c.texto)}</p>`:""}</div>
+        ${c.detalle?`<div class="vres">${c.detalleTitulo?`<small>${esc(c.detalleTitulo)}</small>`:""}<p>${tx(c.detalle)}</p></div>`:"<div></div>"}
+      </div>`).join("")}</div>`;
     return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.subtitulo?`<p class="lead">${tx(s.subtitulo)}</p>`:""}
       <div class="cols" style="--n:${ncols((s.items||[]).length)}">${(s.items||[]).map(c=>`<div class="col">
         ${frame(c.imagen,"f-16x10","")}
@@ -743,7 +813,8 @@ const RENDER = {
   lista(s,n){
     return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.subtitulo?`<p class="lead">${tx(s.subtitulo)}</p>`:""}
       <div class="rows">${(s.items||[]).map(i=>{ const im = rf(i.imagen);
-        return `<div class="row ${im?"img":""}">${im?frame(i.imagen,"f-16x10",""):""}<div><h3>${tx(i.titulo)}</h3>${i.subtitulo?`<div class="who">${tx(i.subtitulo)}</div>`:""}</div><p>${tx(i.texto)}</p></div>`; }).join("")}</div>`;
+        const ps = s.fotos === "no" ? [] : personasEn(i.subtitulo);
+        return `<div class="row ${im?"img":""}">${im?frame(i.imagen,"f-16x10",""):""}<div class="rhead">${ps.length?`<div class="avs">${ps.map(avatar).join("")}</div>`:""}<div><h3>${tx(i.titulo)}</h3>${i.subtitulo?`<div class="who">${tx(i.subtitulo)}</div>`:""}</div></div><p>${tx(i.texto)}</p></div>`; }).join("")}</div>`;
   },
   acordeon(s,n){
     return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.parrafo?`<p class="lead">${tx(s.parrafo)}</p>`:""}
@@ -780,7 +851,10 @@ function render(){
   let n = 0, alt = false;
   document.getElementById("main").innerHTML = vis.map(s => {
     const fn = RENDER[s.tipo]; if (!fn) return "";
-    if (s.tipo === "hero") return `<section class="sec hero" id="${esc(s.id)}"><div class="wrap">${fn(s,0)}</div></section>`;
+    if (s.tipo === "hero") {
+      const img = rf(s.imagen), fondo = img && (s.fotoModo || "fondo") === "fondo";
+      return `<section class="sec hero ${fondo?"hero-foto":""}" id="${esc(s.id)}"${fondo?` style="--foto:url('${img}')"`:""}><div class="wrap">${fn(s,0)}</div></section>`;
+    }
     n++; alt = !alt;
     return `<section class="sec ${alt?"":"alt"}" id="${esc(s.id)}"><div class="wrap">${fn(s,n)}</div></section>`;
   }).join("");
@@ -913,7 +987,7 @@ function cLines(p, l, a){ return `<div class="fld"><label>${l}</label><textarea 
 function cLinks(p, l, a){ return `<div class="fld"><label>${l}</label><textarea rows="2" oninput="updLinks('${p}',this.value)">${esc((a||[]).map(x=>x.texto+" | "+x.url).join("\n"))}</textarea><div class="hint">Ejemplo: LinkedIn | https://linkedin.com/in/...</div></div>`; }
 function cImg(p, l, v, forma){
   const s = rf(v);
-  const pista = forma==="f-circle" ? "Al subirla, ajustas el encuadre. Se muestra en círculo." : forma==="f-16x10" ? "Al subirla, ajustas el encuadre. Formato horizontal 16:10." : "Se conserva completa. Ideal para logos PNG transparentes.";
+  const pista = forma==="f-circle" ? "Al subirla, ajustas el encuadre. Se muestra en círculo." : forma==="f-16x10" ? "Al subirla, ajustas el encuadre. Formato horizontal 16:10." : forma==="f-16x9" ? "Al subirla, ajustas el encuadre. Formato panorámico 16:9. Use una foto horizontal del equipo." : "Se conserva completa. Ideal para logos PNG transparentes.";
   return `<div class="fld"><label>${l}</label><div class="imgctl">
     <div class="pv frame ${forma}">${s?`<img src="${esc(s)}">`:""}</div>
     <label class="up">Subir<input type="file" accept="image/*" style="display:none" onchange="subirImg(this,'${p}','${forma}')"></label>
@@ -929,6 +1003,7 @@ function cTabla(base, s){
 function campo(base, obj, c){
   const [k, tipo, label, extra] = c, p = base + "." + k, v = getPath(obj, k);
   if (tipo === "text") return cText(p, label, v);
+  if (tipo === "select") return `<div class="fld"><label>${label}</label><select onchange="upd('${p}',this.value)">${extra.map(([val,txt])=>`<option value="${val}" ${(v||extra[0][0])===val?"selected":""}>${txt}</option>`).join("")}</select></div>`;
   if (tipo === "area") return cArea(p, label, v);
   if (tipo === "lines") return cLines(p, label, v);
   if (tipo === "links") return cLinks(p, label, v);
@@ -1002,7 +1077,7 @@ window.subirImg = function(input, path, forma){
 };
 window.reencuadrar = function(path, forma){ const s = rf(getPath(draft, path)); if (!s) return; const im = new Image(); im.onload = () => abrirCrop(im, path, forma); im.src = s; };
 function abrirCrop(im, path, forma){
-  const r = forma === "f-circle" ? 1 : 16/10;
+  const r = forma === "f-circle" ? 1 : forma === "f-16x9" ? 16/9 : 16/10;
   CR.img = im; CR.path = path; CR.forma = forma;
   CR.DW = Math.min(480, window.innerWidth - 90); CR.DH = Math.round(CR.DW / r);
   CR.base = Math.max(CR.DW / im.width, CR.DH / im.height); CR.z = 1;
@@ -1028,10 +1103,10 @@ window.cropZoom = function(v){ const old = CR.z; CR.z = +v; const cx = CR.DW/2, 
 })();
 window.cerrarCrop = () => document.getElementById("cropm").classList.remove("open");
 window.aplicarCrop = function(){
-  const W = CR.forma === "f-circle" ? 600 : 1200, H = Math.round(W * CR.DH / CR.DW), k = W / CR.DW, s = CR.base * CR.z * k;
+  const W = CR.forma === "f-circle" ? 600 : CR.forma === "f-16x9" ? 1800 : 1200, H = Math.round(W * CR.DH / CR.DW), k = W / CR.DW, s = CR.base * CR.z * k;
   const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
   x.fillStyle = "#fff"; x.fillRect(0,0,W,H); x.imageSmoothingQuality = "high"; x.drawImage(CR.img, CR.x * k, CR.y * k, CR.img.width * s, CR.img.height * s);
-  let q = .86, d = c.toDataURL("image/jpeg", q); while (d.length > 450000 && q > .45) { q -= .08; d = c.toDataURL("image/jpeg", q); }
+  let q = .86, d = c.toDataURL("image/jpeg", q); const lim = CR.forma === "f-16x9" ? 700000 : 450000; while (d.length > lim && q > .45) { q -= .08; d = c.toDataURL("image/jpeg", q); }
   setPath(draft, CR.path, d); cerrarCrop(); pintarEditor();
 };
 function guardarLibre(im, path, png){
