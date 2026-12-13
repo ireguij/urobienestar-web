@@ -3,17 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Urobienestar — Urología de Alta Complejidad</title>
-<meta name="description" content="Urobienestar: urología de alta complejidad, humanismo, investigación clínica y docencia. Barranquilla, Colombia.">
+<title>Urobienestar — Urología de alta complejidad</title>
+<meta name="description" content="Urobienestar: urología de alta complejidad con procesos auditables. Barranquilla, Colombia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <script>
 /* ==========================================================================
-   CONFIGURACIÓN DE FIREBASE — se completa una sola vez (ver GUIA-UROBIENESTAR.md)
-   Mientras diga "PEGA_AQUI" el sitio funciona en MODO DEMOSTRACIÓN: el panel
-   de edición abre sin contraseña y los cambios solo se guardan en este navegador.
+   CONFIGURACIÓN DE FIREBASE (proyecto UroBN, colección "uro")
    ========================================================================== */
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyCjoF9-Z_F_jfK_NAOqGlvkNmJlWBjZshM",
@@ -26,16 +24,27 @@ const FIREBASE_CONFIG = {
 const COLECCION = "uro";
 
 /* ==========================================================================
-   CONTENIDO INICIAL — después de configurar Firebase todo se edita desde
-   el panel de administrador de la página (no aquí).
+   PALETAS PREDEFINIDAS (se eligen en Ajustes del panel de administrador)
+   ========================================================================== */
+const PALETAS = {
+  "Azul clínico":       { pri: "#0f2d52", acc: "#0e7c86", tint: "#f3f6f9", ink: "#1b2533" },
+  "Azul y naranja":     { pri: "#14315c", acc: "#d9701c", tint: "#f6f7fa", ink: "#1b2533" },
+  "Verde salud":        { pri: "#0f4c45", acc: "#2a9d8f", tint: "#f2f7f6", ink: "#1a2a28" },
+  "Vino institucional": { pri: "#5b1a32", acc: "#b5534b", tint: "#faf5f5", ink: "#2a1d22" },
+  "Grafito":            { pri: "#1f2933", acc: "#2563eb", tint: "#f4f5f7", ink: "#1f2933" }
+};
+
+/* ==========================================================================
+   CONTENIDO BASE — redactado con las reglas de ASD-STE100 adaptadas al
+   español: oraciones cortas, voz activa, una idea por oración, términos fijos.
+   Después de guardar desde el panel, el contenido vive en Firebase.
    ========================================================================== */
 const DATOS_INICIALES = {
   general: {
     nombre: "UROBIENESTAR",
-    descriptor: "Portafolio Institucional de Urología de Alta Complejidad",
+    descriptor: "Urología de alta complejidad",
     logo: "",
-    colorPrimario: "#0f2d52",
-    colorAcento: "#0e7c86",
+    paleta: { pri: "#0f2d52", acc: "#0e7c86", tint: "#f3f6f9", ink: "#1b2533" },
     ciudad: "Barranquilla, Colombia",
     fecha: "Diciembre 2026",
     pie: "Urobienestar · Urología de alta complejidad"
@@ -43,32 +52,32 @@ const DATOS_INICIALES = {
   secciones: [
     {
       id: "inicio", tipo: "hero", visible: true, menu: "",
-      etiqueta: "Urología de alta complejidad · Humanismo · Investigación clínica · Docencia",
-      titulo: "Resolutividad quirúrgica subespecializada",
-      texto: "Procesos auditables, medicina basada en la evidencia y basada en valor.",
-      chips: ["Cirugía Reconstructiva y Uretra", "Percutánea Guiada por Ecografía", "Laparoscopia Avanzada", "Enucleación Anatómica Prostática"],
+      etiqueta: "Urología de alta complejidad · Barranquilla, Colombia",
+      titulo: "Resolvemos la patología urológica compleja en su institución.",
+      texto: "Operamos con procesos auditables. Aplicamos medicina basada en la evidencia y en valor.",
+      chips: ["Cirugía reconstructiva y uretra", "Percutánea guiada por ecografía", "Laparoscopia avanzada", "Enucleación anatómica de la próstata"],
       botones: [
         { texto: "Agendar reunión ejecutiva", url: "#contacto" },
         { texto: "Portal científico CURG", url: "https://curgresearch.org" }
       ],
       stats: [
-        { valor: "7 años", label: "Experiencia consolidada como grupo e individualmente" },
-        { valor: "7 divisiones", label: "Subespecialidades urológicas" },
-        { valor: "CURG", label: "Grupo de investigación clínica activo" },
-        { valor: "EAU / AUA / SCU", label: "Protocolos y guías internacionales" }
+        { valor: "7 años", label: "de trabajo conjunto" },
+        { valor: "7 divisiones", label: "subespecializadas" },
+        { valor: "CURG", label: "grupo de investigación propio" },
+        { valor: "EAU · AUA · SCU", label: "guías que aplicamos" }
       ],
       imagen: ""
     },
     {
       id: "propuesta", tipo: "texto", visible: true, menu: "Propuesta",
       etiqueta: "Propuesta ejecutiva y gobierno clínico",
-      titulo: "Estructura clínica auditable para instituciones líderes",
-      parrafo: "Urobienestar reúne a siete especialistas con siete años de trayectoria conjunta en urología de alta complejidad, liderazgo gremial y excelencia académica. Operamos bajo un modelo integrado que articula siete divisiones clínicas especializadas con direcciones transversales de calidad, investigación, docencia, innovación y nuevas tecnologías.",
+      titulo: "Estructura clínica auditable",
+      parrafo: "Urobienestar es un grupo de siete urólogos. Trabajamos juntos desde hace siete años. Organizamos la atención en siete divisiones clínicas. Cinco direcciones transversales apoyan las divisiones: calidad, investigación, docencia, innovación y nuevas tecnologías.",
       items: [
-        { titulo: "Resolutividad integral en sede", texto: "Cobertura completa de patología urológica compleja sin fugas de pacientes ni remisiones externas innecesarias." },
-        { titulo: "Criterio clínico colegiado", texto: "Juntas médicas periódicas para casos complejos que estandarizan indicaciones y reducen la variabilidad clínica." },
-        { titulo: "Estructura operacional verificable", texto: "Dirección Médica a cargo de Roberto José Zambrano Guerra, MD, con interlocución directa ante direcciones médicas, oficinas de calidad y contratación." },
-        { titulo: "Afiliación a sociedades científicas", texto: "Miembros activos de SCU, EAU, AUA e ISORU." }
+        { titulo: "Resolución en sede", texto: "Tratamos la patología urológica compleja en la institución. Evitamos remisiones externas innecesarias." },
+        { titulo: "Criterio clínico colegiado", texto: "Hacemos juntas médicas periódicas para casos complejos. Las juntas estandarizan las indicaciones y reducen la variabilidad clínica." },
+        { titulo: "Interlocución directa", texto: "Roberto José Zambrano Guerra, MD, dirige el área médica. Habla directamente con las direcciones médicas y con las oficinas de calidad y contratación." },
+        { titulo: "Sociedades científicas", texto: "Somos miembros activos de SCU, EAU, AUA e ISORU." }
       ],
       imagen: ""
     },
@@ -78,10 +87,10 @@ const DATOS_INICIALES = {
       titulo: "Impacto clínico, operativo y financiero",
       subtitulo: "",
       items: [
-        { imagen: "", categoria: "Resolutividad quirúrgica", titulo: "Cuatro pilares de alta complejidad", texto: "Cirugía reconstructiva/uretra, nefrolitotomía percutánea guiada por ecografía, laparoscopia avanzada y enucleación anatómica prostática.", detalleTitulo: "Impacto para la clínica / aseguradora", detalle: "Retención de casos de alta complejidad, reducción en la tasa de reintervenciones, menor estancia hospitalaria y optimización del uso de quirófano." },
-        { imagen: "", categoria: "Pertinencia y control", titulo: "Indicaciones alineadas con guías", texto: "Indicaciones estrictamente alineadas con guías EAU, AUA y SCU bajo auditoría interna de calidad.", detalleTitulo: "Impacto para la clínica / aseguradora", detalle: "Control racional del gasto en salud, prevención del sobretratamiento y respaldo técnico en alto costo." },
-        { imagen: "", categoria: "Seguridad medible", titulo: "Registro sistemático de desenlaces", texto: "Registro de complicaciones (Clavien-Dindo), desenlaces reportados por el paciente (PROMs) e indicadores de morbimortalidad, con junta periódica documentada.", detalleTitulo: "Impacto para la clínica / aseguradora", detalle: "Trazabilidad total para habilitación, auditorías médicas y certificaciones de centros de excelencia." },
-        { imagen: "", categoria: "Posicionamiento y empatía", titulo: "Ciencia propia y decisiones compartidas", texto: "Producción científica propia a través del Colombian Urology Research Group (CURG), toma de decisiones compartida y seguimiento postoperatorio estructurado.", detalleTitulo: "Impacto para la clínica / aseguradora", detalle: "Posicionamiento académico institucional, mayor satisfacción del paciente y mitigación del riesgo de quejas y litigiosidad." }
+        { imagen: "", categoria: "Resolutividad quirúrgica", titulo: "Cuatro procedimientos de alta complejidad", texto: "Hacemos cirugía reconstructiva de uretra, nefrolitotomía percutánea guiada por ecografía, laparoscopia avanzada y enucleación anatómica de la próstata.", detalleTitulo: "Resultado para la institución", detalle: "Retiene los casos de alta complejidad. Reduce reintervenciones y estancia hospitalaria. Optimiza el uso del quirófano." },
+        { imagen: "", categoria: "Pertinencia y control", titulo: "Indicaciones según guías", texto: "Alineamos cada indicación con las guías EAU, AUA y SCU. Una auditoría interna de calidad verifica el cumplimiento.", detalleTitulo: "Resultado para la institución", detalle: "Controla el gasto en salud. Previene el sobretratamiento. Da respaldo técnico en casos de alto costo." },
+        { imagen: "", categoria: "Seguridad medible", titulo: "Registro sistemático de desenlaces", texto: "Registramos las complicaciones con la escala Clavien-Dindo. Medimos los desenlaces reportados por el paciente (PROMs). Una junta de morbimortalidad analiza y documenta cada evento.", detalleTitulo: "Resultado para la institución", detalle: "Da trazabilidad para habilitación, auditorías médicas y certificaciones." },
+        { imagen: "", categoria: "Posicionamiento y empatía", titulo: "Investigación propia y decisiones compartidas", texto: "Producimos investigación con el Colombian Urology Research Group (CURG). Tomamos las decisiones con el paciente. Hacemos seguimiento postoperatorio estructurado.", detalleTitulo: "Resultado para la institución", detalle: "Posiciona a la institución en lo académico. Aumenta la satisfacción del paciente. Disminuye el riesgo de quejas y litigios." }
       ]
     },
     {
@@ -90,97 +99,97 @@ const DATOS_INICIALES = {
       titulo: "Propósito, norte y principios",
       subtitulo: "",
       items: [
-        { imagen: "", categoria: "Propósito", titulo: "", texto: "Resolver la patología urológica compleja con precisión quirúrgica, rigor científico y cuidado medible de la calidad de vida de cada paciente.", detalleTitulo: "", detalle: "" },
-        { imagen: "", categoria: "Norte estratégico", titulo: "", texto: "Consolidarnos como centro de referencia en urología subespecializada, sustentado en desenlaces auditables (PROMs y Clavien-Dindo) e investigación clínica aplicada.", detalleTitulo: "", detalle: "" },
-        { imagen: "", categoria: "Principios operativos", titulo: "", texto: "Pertinencia guiada por evidencia internacional, subespecialización efectiva, transparencia en resultados y atención humanizada.", detalleTitulo: "", detalle: "" }
+        { imagen: "", categoria: "Propósito", titulo: "", texto: "Resolvemos la patología urológica compleja con precisión quirúrgica y rigor científico. Cuidamos y medimos la calidad de vida de cada paciente.", detalleTitulo: "", detalle: "" },
+        { imagen: "", categoria: "Norte estratégico", titulo: "", texto: "Queremos ser un centro de referencia en urología subespecializada. Sustentamos esta meta con desenlaces auditables (PROMs y Clavien-Dindo) y con investigación clínica.", detalleTitulo: "", detalle: "" },
+        { imagen: "", categoria: "Principios operativos", titulo: "", texto: "Aplicamos la evidencia internacional. Trabajamos por subespecialidad. Somos transparentes con los resultados. Damos atención humanizada.", detalleTitulo: "", detalle: "" }
       ]
     },
     {
       id: "equipo", tipo: "equipo", visible: true, menu: "Equipo",
       etiqueta: "Equipo directivo y especialistas",
       titulo: "Miembros del grupo",
-      subtitulo: "Gobierno clínico y coordinación por subespecialidad.",
+      subtitulo: "Cada especialista dirige un área transversal y participa en una o más divisiones.",
       items: [
-        { foto: "", nombre: "Roberto José Zambrano Guerra, MD", cargo: "Director Médico", area: "Endourología y Litiasis Compleja", links: [] },
-        { foto: "", nombre: "Luis Alfredo Wadskier, MD", cargo: "Director de Docencia y Educación Médica", area: "Cirugía Mínimamente Invasiva y Laparoscopia; Andrología y Endocrinología del Aparato Reproductor Masculino", links: [] },
-        { foto: "", nombre: "Daniel Mauricio Colmenares, MD", cargo: "Director de Innovación y Desarrollo Digital", area: "Patología Prostática y Enucleación Anatómica de la Próstata; Urología Oncológica", links: [] },
-        { foto: "", nombre: "Juan David Iregui Parra, MD, MSc", cargo: "Director de Investigación Clínica", area: "Urología Reconstructiva, Funcional y Neurourología; Patología Prostática y Enucleación Anatómica de la Próstata", links: [] },
-        { foto: "", nombre: "Hernando Meneses, MD", cargo: "Director de Nuevas Tecnologías", area: "Urología Oncológica; Cirugía Mínimamente Invasiva y Laparoscopia; Urología Reconstructiva, Funcional y Neurourología", links: [] },
-        { foto: "", nombre: "José Daniel Daza Pupo, MD", cargo: "Director de Relaciones Institucionales y Gremiales", area: "Estudios Diagnósticos Avanzados e Imágenes; Endourología y Litiasis Compleja", links: [] },
-        { foto: "", iniciales: "TC", nombre: "Tomás Coronell Natera, MD", cargo: "Director de Calidad y Seguridad del Paciente", area: "Andrología y Endocrinología del Aparato Reproductor Masculino", links: [] }
+        { foto: "", iniciales: "", nombre: "Roberto José Zambrano Guerra, MD", cargo: "Director Médico", area: "Endourología y litiasis compleja", links: [] },
+        { foto: "", iniciales: "", nombre: "Luis Alfredo Wadskier, MD", cargo: "Director de Docencia y Educación Médica", area: "Cirugía mínimamente invasiva y laparoscopia · Andrología", links: [] },
+        { foto: "", iniciales: "", nombre: "Daniel Mauricio Colmenares, MD", cargo: "Director de Innovación y Desarrollo Digital", area: "Patología prostática y enucleación · Urología oncológica", links: [] },
+        { foto: "", iniciales: "", nombre: "Juan David Iregui Parra, MD, MSc", cargo: "Director de Investigación Clínica", area: "Urología reconstructiva, funcional y neurourología · Patología prostática", links: [] },
+        { foto: "", iniciales: "", nombre: "Hernando Meneses, MD", cargo: "Director de Nuevas Tecnologías", area: "Urología oncológica · Laparoscopia · Urología reconstructiva", links: [] },
+        { foto: "", iniciales: "", nombre: "José Daniel Daza Pupo, MD", cargo: "Director de Relaciones Institucionales y Gremiales", area: "Diagnóstico avanzado e imágenes · Endourología", links: [] },
+        { foto: "", iniciales: "TC", nombre: "Tomás Coronell Natera, MD", cargo: "Director de Calidad y Seguridad del Paciente", area: "Andrología y endocrinología reproductiva masculina", links: [] }
       ]
     },
     {
       id: "divisiones", tipo: "lista", visible: true, menu: "Divisiones",
-      etiqueta: "Divisiones clínicas especializadas",
-      titulo: "Subespecialización y resolutividad en sede",
+      etiqueta: "Divisiones clínicas",
+      titulo: "Subespecialización y resolución en sede",
       subtitulo: "",
       items: [
-        { imagen: "", titulo: "Endourología y Litiasis Compleja", subtitulo: "Roberto José Zambrano Guerra, MD (Líder) · José Daniel Daza Pupo, MD", texto: "Nefrolitotomía percutánea guiada por ecografía (reducción de radiación, complicaciones y costos), endourología avanzada (ECIRS), litiasis renal/ureteral compleja y manejo metabólico." },
-        { imagen: "", titulo: "Cirugía Mínimamente Invasiva y Laparoscopia", subtitulo: "Luis Alfredo Wadskier, MD (Líder) · Hernando Meneses, MD", texto: "Cirugía laparoscópica urológica avanzada oncológica y reconstructiva orientada a menor morbilidad, menor sangrado y alta temprana." },
-        { imagen: "", titulo: "Urología Oncológica", subtitulo: "Hernando Meneses, MD (Líder) · Daniel Mauricio Colmenares, MD", texto: "Diagnóstico oportuno, estadificación y cirugía oncológica de próstata, riñón, vejiga y testículo en junta multidisciplinaria." },
-        { imagen: "", titulo: "Patología Prostática y Enucleación Anatómica", subtitulo: "Daniel Mauricio Colmenares, MD (Líder) · Juan David Iregui Parra, MD, MSc", texto: "Enucleación anatómica endoscópica de próstata (AEEP) para hiperplasia prostática benigna, independientemente del volumen prostático y con dominio de múltiples fuentes de energía." },
-        { imagen: "", titulo: "Urología Reconstructiva, Funcional y Neurourología", subtitulo: "Juan David Iregui Parra, MD, MSc (Líder) · Hernando Meneses, MD", texto: "Cirugía reconstructiva de alta complejidad en estrechez uretral, fístulas urinarias y secuelas quirúrgicas, integrada con urodinamia avanzada, neurourología, piso pélvico e implante de esfínter urinario artificial." },
-        { imagen: "", titulo: "Andrología y Endocrinología Reproductiva Masculina", subtitulo: "Luis Alfredo Wadskier, MD (Líder) · Tomás Coronell Natera, MD", texto: "Salud sexual y reproductiva masculina, disfunción eréctil, infertilidad y endocrinología reproductiva, con cirugía andrológica especializada." },
-        { imagen: "", titulo: "Estudios Diagnósticos Avanzados e Imágenes", subtitulo: "José Daniel Daza Pupo, MD (Líder)", texto: "Ultrasonografía urológica especializada, biopsias dirigidas de alta precisión y estudios diagnósticos avanzados." },
-        { imagen: "", titulo: "Urología General", subtitulo: "Equipo transversal Urobienestar", texto: "Cistoscopia diagnóstica estandarizada, infecciones urinarias recurrentes, interconsultas hospitalarias y urgencias urológicas." }
+        { imagen: "", titulo: "Endourología y litiasis compleja", subtitulo: "Roberto José Zambrano Guerra, MD (líder) · José Daniel Daza Pupo, MD", texto: "Hacemos nefrolitotomía percutánea guiada por ecografía. Esta técnica reduce la radiación, las complicaciones y los costos. Tratamos la litiasis renal y ureteral compleja con endourología avanzada (ECIRS) y manejo metabólico." },
+        { imagen: "", titulo: "Cirugía mínimamente invasiva y laparoscopia", subtitulo: "Luis Alfredo Wadskier, MD (líder) · Hernando Meneses, MD", texto: "Hacemos cirugía laparoscópica avanzada, oncológica y reconstructiva. El objetivo es menos morbilidad, menos sangrado y alta temprana." },
+        { imagen: "", titulo: "Urología oncológica", subtitulo: "Hernando Meneses, MD (líder) · Daniel Mauricio Colmenares, MD", texto: "Diagnosticamos, estadificamos y operamos el cáncer de próstata, riñón, vejiga y testículo. Una junta multidisciplinaria decide cada caso." },
+        { imagen: "", titulo: "Patología prostática y enucleación anatómica", subtitulo: "Daniel Mauricio Colmenares, MD (líder) · Juan David Iregui Parra, MD, MSc", texto: "Hacemos enucleación anatómica endoscópica de la próstata (AEEP) para la hiperplasia prostática benigna. Operamos próstatas de cualquier volumen. Usamos varias fuentes de energía." },
+        { imagen: "", titulo: "Urología reconstructiva, funcional y neurourología", subtitulo: "Juan David Iregui Parra, MD, MSc (líder) · Hernando Meneses, MD", texto: "Operamos la estrechez uretral, las fístulas urinarias y las secuelas quirúrgicas. Integramos urodinamia avanzada, neurourología y piso pélvico. Implantamos esfínter urinario artificial." },
+        { imagen: "", titulo: "Andrología y endocrinología reproductiva masculina", subtitulo: "Luis Alfredo Wadskier, MD (líder) · Tomás Coronell Natera, MD", texto: "Tratamos la disfunción eréctil, la infertilidad y los trastornos endocrinos reproductivos. Hacemos cirugía andrológica especializada." },
+        { imagen: "", titulo: "Diagnóstico avanzado e imágenes", subtitulo: "José Daniel Daza Pupo, MD (líder)", texto: "Hacemos ultrasonografía urológica especializada y biopsias dirigidas. Estos estudios apoyan decisiones clínicas precisas." },
+        { imagen: "", titulo: "Urología general", subtitulo: "Equipo transversal Urobienestar", texto: "Hacemos cistoscopia diagnóstica estandarizada. Tratamos infecciones urinarias recurrentes. Atendemos interconsultas hospitalarias y urgencias urológicas." }
       ]
     },
     {
       id: "calidad", tipo: "acordeon", visible: true, menu: "Calidad",
       etiqueta: "Calidad, seguridad y humanismo medible",
       titulo: "Trazabilidad clínica y experiencia del paciente",
-      parrafo: "Tomás Coronell Natera, MD — Director de Calidad y Seguridad del Paciente. Operamos bajo estándares inspirados en centros de excelencia internacionales (modelos Martini-Klinik e ICHOM), donde la seguridad clínica y la atención humanizada se miden y auditan sistemáticamente con datos.",
+      parrafo: "Tomás Coronell Natera, MD, dirige Calidad y Seguridad del Paciente. Usamos estándares inspirados en centros de excelencia internacionales (Martini-Klinik e ICHOM). Medimos y auditamos con datos la seguridad clínica y la atención humanizada.",
       items: [
-        { codigo: "CAL-01", titulo: "Protocolos estandarizados (EAU / AUA / SCU)", texto: "Rutas clínicas preoperatorias, profilaxis antibiótica racional y recuperación acelerada. Cada procedimiento cuenta con listas de verificación prequirúrgicas, optimización de comorbilidades y criterios objetivos de egreso." },
-        { codigo: "CAL-02", titulo: "Vigilancia de desenlaces (Clavien-Dindo)", texto: "Registro sistemático de complicaciones y junta periódica de morbimortalidad con actas y análisis documentado de cada evento." },
-        { codigo: "CAL-03", titulo: "Desenlaces reportados por el paciente (PROMs)", texto: "Medición estructurada de síntomas y calidad de vida antes y después de cada intervención." },
-        { codigo: "CAL-04", titulo: "Decisiones compartidas y educación postoperatoria", texto: "Información clara de alternativas, riesgos y beneficios, y seguimiento postoperatorio estructurado." }
+        { codigo: "CAL-01", titulo: "Protocolos estandarizados (EAU / AUA / SCU)", texto: "Usamos rutas clínicas preoperatorias, profilaxis antibiótica racional y recuperación acelerada. Cada procedimiento tiene una lista de verificación prequirúrgica. Optimizamos las comorbilidades antes de operar. Usamos criterios objetivos de egreso." },
+        { codigo: "CAL-02", titulo: "Vigilancia de desenlaces (Clavien-Dindo)", texto: "Registramos cada complicación con la escala Clavien-Dindo. Una junta periódica de morbimortalidad analiza cada evento y lo documenta en actas." },
+        { codigo: "CAL-03", titulo: "Desenlaces reportados por el paciente (PROMs)", texto: "Medimos los desenlaces reportados por el paciente (PROMs)." },
+        { codigo: "CAL-04", titulo: "Decisiones compartidas y educación postoperatoria", texto: "Tomamos las decisiones con el paciente. Hacemos seguimiento postoperatorio estructurado." }
       ]
     },
     {
       id: "academia", tipo: "metricas", visible: true, menu: "CURG",
       etiqueta: "Motor académico: CURG, innovación y docencia",
-      titulo: "Investigación biomédica con rigor, datos y empatía",
-      parrafo: "Integramos cuatro direcciones transversales: Investigación Clínica (Juan David Iregui Parra, MD, MSc), Innovación y Desarrollo Digital (Daniel Mauricio Colmenares, MD), Nuevas Tecnologías (Hernando Meneses, MD) y Docencia y Educación Médica (Luis Alfredo Wadskier, MD).",
+      titulo: "Investigación con rigor, datos y empatía",
+      parrafo: "Cuatro direcciones transversales apoyan la actividad académica. Investigación Clínica: Juan David Iregui Parra, MD, MSc. Innovación y Desarrollo Digital: Daniel Mauricio Colmenares, MD. Nuevas Tecnologías: Hernando Meneses, MD. Docencia y Educación Médica: Luis Alfredo Wadskier, MD.",
       stats: [
-        { valor: "+15", label: "Trabajos en congresos (2026)" },
-        { valor: "+30", label: "Publicaciones indexadas" },
-        { valor: "+5", label: "Líneas activas" }
+        { valor: "+15", label: "trabajos en congresos (2026)" },
+        { valor: "+30", label: "publicaciones indexadas" },
+        { valor: "+5", label: "líneas de investigación activas" }
       ],
       items: [
-        { titulo: "Colombian Urology Research Group (CURG)", texto: "Grupo propio de investigación en urología basada en evidencia, epidemiología clínica, calidad de la atención e inteligencia artificial aplicada a la medicina." },
-        { titulo: "Trazabilidad científica", texto: "Protocolos con aprobación de comité de ética, presentaciones en congresos, publicaciones indexadas y guías de práctica clínica." },
-        { titulo: "Innovación digital y nuevas tecnologías", texto: "Captura estructurada de síntomas, reportes estandarizados y evaluación rigurosa de tecnologías quirúrgicas." },
-        { titulo: "Docencia y transferencia académica", texto: "Formación de pregrado y posgrado, y capacitación continua a enfermería, médicos generales y urgencias de la clínica aliada." }
+        { titulo: "Colombian Urology Research Group (CURG)", texto: "Es nuestro grupo de investigación. Estudia urología basada en evidencia, epidemiología clínica, calidad de la atención e inteligencia artificial en medicina." },
+        { titulo: "Trazabilidad científica", texto: "Un comité de ética aprueba nuestros protocolos. Presentamos en congresos. Publicamos en revistas indexadas y en guías de práctica clínica." },
+        { titulo: "Innovación digital y nuevas tecnologías", texto: "Desarrollamos herramientas de captura estructurada de síntomas y reportes estandarizados. Evaluamos con rigor las nuevas tecnologías quirúrgicas." },
+        { titulo: "Docencia y transferencia académica", texto: "Formamos estudiantes de pregrado y posgrado. Capacitamos a enfermería, médicos generales y personal de urgencias de la clínica aliada." }
       ],
       imagen: "",
-      boton: { texto: "Explorar portal oficial del CURG", url: "https://curgresearch.org" }
+      boton: { texto: "Ir al portal del CURG", url: "https://curgresearch.org" }
     },
     {
       id: "indicadores", tipo: "tabla", visible: true, menu: "Indicadores",
       etiqueta: "Capacidad operativa e indicadores de gestión",
       titulo: "Compromisos medibles de desempeño",
-      parrafo: "Prestación integral adaptable a clínicas, hospitales y aseguradoras: consulta subespecializada, cirugía programada de mediana y alta complejidad, interconsultas hospitalarias, urgencias urológicas y procedimientos diagnósticos ambulatorios (cistoscopia, urodinamia y biopsias).",
+      parrafo: "Prestamos servicios a clínicas, hospitales y aseguradoras. El portafolio incluye consulta subespecializada, cirugía programada de mediana y alta complejidad, interconsultas, urgencias urológicas y procedimientos diagnósticos ambulatorios (cistoscopia, urodinamia y biopsias).",
       columnas: ["Dimensión", "Indicador clave (KPI)", "Compromiso de gestión"],
       filas: [
-        ["Oportunidad", "Tiempos de asignación en consulta y programación quirúrgica.", "Cumplimiento pactado según prioridad clínica."],
-        ["Seguridad", "Complicaciones mayores (Clavien-Dindo) y reingresos evitables a 30 días.", "Monitoreo mensual y planes de mejora documentados."],
-        ["Pertinencia", "Adherencia a guías EAU/AUA/SCU en órdenes diagnósticas y quirúrgicas.", "Auditoría periódica de pertinencia médica."],
-        ["Resolutividad", "Porcentaje de casos resueltos en sede sin remisión externa.", "Cobertura integral por 7 divisiones subespecializadas."],
-        ["Experiencia", "Satisfacción del paciente, PROMs e índice de recomendación (NPS).", "Medición continua y retroalimentación oportuna."]
+        ["Oportunidad", "Tiempo de asignación de consulta y de programación quirúrgica.", "Cumplimos el tiempo pactado según la prioridad clínica."],
+        ["Seguridad", "Complicaciones mayores (Clavien-Dindo) y reingresos evitables a 30 días.", "Monitoreamos cada mes y documentamos planes de mejora."],
+        ["Pertinencia", "Adherencia a guías EAU, AUA y SCU en órdenes diagnósticas y quirúrgicas.", "Auditamos la pertinencia médica de forma periódica."],
+        ["Resolutividad", "Porcentaje de casos resueltos en sede sin remisión externa.", "Cubrimos la demanda con siete divisiones subespecializadas."],
+        ["Experiencia", "Satisfacción del paciente, PROMs e índice de recomendación (NPS).", "Medimos de forma continua y respondemos a tiempo."]
       ]
     },
     {
       id: "contacto", tipo: "contacto", visible: true, menu: "Contacto",
       etiqueta: "Contacto institucional",
-      titulo: "Interlocución directa para convenios y redes",
-      parrafo: "Agende una reunión ejecutiva con nuestra Dirección Médica y Dirección de Relaciones Institucionales para revisar indicadores clínicos, portafolio quirúrgico y modelos de contratación.",
+      titulo: "Hablemos de convenios y redes",
+      parrafo: "Agende una reunión ejecutiva con la Dirección Médica y la Dirección de Relaciones Institucionales. En la reunión revisamos indicadores clínicos, portafolio quirúrgico y modelos de contratación.",
       datos: [
         { label: "Dirección médica", valor: "Roberto José Zambrano Guerra, MD", url: "" },
         { label: "Relaciones institucionales", valor: "José Daniel Daza Pupo, MD", url: "" },
         { label: "Correo electrónico", valor: "urologiabienestar@gmail.com", url: "mailto:urologiabienestar@gmail.com" },
-        { label: "Teléfono / WhatsApp", valor: "+57 315 753 3658", url: "https://wa.me/573157533658" },
+        { label: "Teléfono y WhatsApp", valor: "+57 315 753 3658", url: "https://wa.me/573157533658" },
         { label: "Investigación", valor: "curgresearch.org", url: "https://curgresearch.org" },
         { label: "Sede", valor: "Barranquilla, Colombia", url: "" }
       ],
@@ -192,223 +201,308 @@ const DATOS_INICIALES = {
 
 <style>
 :root{
-  --pri:#0f2d52; --acc:#0e7c86;
-  --ink:#0f172a; --soft:#475569; --faint:#94a3b8;
-  --bg:#fff; --bg2:#f6f8fb; --line:#e2e8f0; --r:14px; --maxw:1120px;
+  --pri:#0f2d52; --acc:#0e7c86; --tint:#f3f6f9; --ink:#1b2533;
+  --soft:color-mix(in srgb, var(--ink) 68%, white);
+  --faint:color-mix(in srgb, var(--ink) 42%, white);
+  --line:color-mix(in srgb, var(--ink) 12%, white);
+  --maxw:1140px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.7;font-size:15.5px;font-weight:400;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;text-rendering:optimizeLegibility;
+  overflow-wrap:normal;word-break:normal;hyphens:manual}
 a{color:var(--acc);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-img{display:block}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
 
-/* NAV */
-nav.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--pri);letter-spacing:.04em}
-.brand img{height:40px;width:auto;object-fit:contain}
-.links{display:flex;gap:22px;align-items:center}
-.links a{color:var(--soft);font-weight:500;font-size:.9rem}
+/* ---------- NAVEGACIÓN ---------- */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--pri);letter-spacing:.06em;font-size:.95rem;white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand img{height:42px;width:auto;object-fit:contain}
+.links{display:flex;gap:24px;align-items:center}
+.links a{color:var(--soft);font-size:.86rem;font-weight:500;white-space:nowrap}
 .links a:hover{color:var(--pri);text-decoration:none}
-.tools{display:flex;gap:8px}
-.chip-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:600;color:var(--soft);cursor:pointer;font-family:inherit}
-.chip-btn:hover{border-color:var(--pri);color:var(--pri)}
-.burger{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer}
+.tools{display:flex;gap:4px}
+.tbtn{background:none;border:none;font-family:inherit;font-size:.8rem;font-weight:500;color:var(--soft);cursor:pointer;padding:6px 10px;border-radius:6px;white-space:nowrap}
+.tbtn:hover{color:var(--pri);background:var(--tint)}
+.burger{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--pri)}
 
-/* SECCIONES */
-.sec{padding:76px 0}
-.sec:nth-of-type(even){background:var(--bg2)}
-.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
-h2{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:800;letter-spacing:-.02em;color:var(--pri);line-height:1.2;margin-bottom:12px}
-.sub{color:var(--soft);max-width:760px;margin-bottom:36px}
-.p{color:var(--soft);max-width:820px;white-space:pre-line}
-.btn{display:inline-block;padding:12px 24px;border-radius:999px;font-weight:600;font-size:.92rem;border:none;cursor:pointer;font-family:inherit}
-.btn-pri{background:var(--pri);color:#fff}
-.btn-pri:hover{filter:brightness(1.15);text-decoration:none}
-.btn-sec{border:1.5px solid var(--line);color:var(--pri);background:#fff}
-.btn-sec:hover{border-color:var(--pri);text-decoration:none}
+/* ---------- ESTRUCTURA DE SECCIÓN ---------- */
+.sec{padding:96px 0;border-top:1px solid var(--line)}
+.sec.alt{background:var(--tint);border-top-color:transparent}
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.sh .num{font-size:.78rem;font-weight:600;color:var(--acc);letter-spacing:.04em}
+.sh .bar{width:28px;height:2px;background:var(--acc)}
+.sh .eb{font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+h2{font-size:clamp(1.65rem,2.9vw,2.3rem);font-weight:600;letter-spacing:-.015em;line-height:1.22;color:var(--pri);max-width:22ch;margin-bottom:18px;text-wrap:balance}
+.lead{font-size:1.05rem;color:var(--soft);max-width:68ch;text-wrap:pretty}
+.mt{margin-top:48px}
 
-/* Marcos de imagen: la imagen se ajusta SIEMPRE al marco asignado */
-.frame{overflow:hidden;background:var(--bg2);position:relative}
+/* botones */
+.btns{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-top:34px}
+.btn{display:inline-block;padding:13px 26px;border-radius:6px;font-weight:500;font-size:.9rem;background:var(--pri);color:#fff;border:none;cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn:hover{filter:brightness(1.18);text-decoration:none}
+.lnk{font-weight:500;font-size:.9rem;color:var(--pri);white-space:nowrap;border-bottom:1.5px solid var(--acc);padding-bottom:2px}
+.lnk:hover{text-decoration:none;color:var(--acc)}
+
+/* Marcos de imagen: la imagen llena SIEMPRE su marco */
+.frame{overflow:hidden;position:relative;background:var(--tint)}
 .frame img{width:100%;height:100%;object-fit:cover;object-position:center}
-.f-16x10{aspect-ratio:16/10;border-radius:10px}
+.f-16x10{aspect-ratio:16/10;border-radius:4px}
 .f-circle{aspect-ratio:1/1;border-radius:50%}
-.f-free img{object-fit:contain}
+.f-free{background:transparent}
+.f-free img{object-fit:contain;height:auto}
 
-/* HERO */
-.hero{padding:90px 0 70px;background:linear-gradient(180deg,#eef3f9 0%,#fff 100%)!important}
-.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--pri)}
-.hero .lead{margin-top:18px;font-size:1.15rem;color:var(--soft);max-width:620px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.82rem;font-weight:600;color:var(--pri)}
-.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.hero-img{width:100%}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:56px}
-.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
-.stat b{display:block;font-size:1.5rem;font-weight:800;color:var(--acc);line-height:1.2}
-.stat span{font-size:.85rem;color:var(--soft)}
+/* ---------- PORTADA ---------- */
+.hero{padding:110px 0 88px;border-top:none;background:linear-gradient(180deg,var(--tint) 0%,#fff 92%)}
+.hero-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:64px;align-items:center}
+.hero-grid.solo{grid-template-columns:1fr}
+.hero .eb{font-size:.76rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:22px}
+.hero h1{font-size:clamp(2.1rem,4.4vw,3.35rem);font-weight:600;letter-spacing:-.025em;line-height:1.12;color:var(--pri);max-width:20ch;text-wrap:balance}
+.hero .lead{margin-top:22px;font-size:1.12rem}
+.tags{margin-top:26px;display:flex;flex-wrap:wrap;gap:6px 0;font-size:.86rem;font-weight:500;color:var(--pri)}
+.tags span{white-space:nowrap}
+.tags span:not(:last-child)::after{content:"·";color:var(--acc);margin:0 12px;font-weight:600}
+.hero-img .frame{max-height:420px}
 
-/* TEXTO */
-.two{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start}
-.feat{display:grid;gap:18px;margin-top:28px}
-.feat div{border-left:3px solid var(--acc);padding-left:16px}
-.feat h3{font-size:1rem;font-weight:700;color:var(--pri)}
-.feat p{font-size:.92rem;color:var(--soft)}
+/* cifras: sin recuadros, separadas por línea fina */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:64px;border-top:1px solid var(--line)}
+.stat{padding:22px 20px 0 0;min-width:0}
+.stat + .stat{padding-left:22px;border-left:1px solid var(--line)}
+.stat b{display:block;font-size:1.5rem;font-weight:600;color:var(--pri);line-height:1.2;text-wrap:balance}
+.stat span{font-size:.84rem;color:var(--soft)}
 
-/* TARJETAS */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px;break-inside:avoid}
-.card .cat{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
-.card h3{font-size:1.05rem;font-weight:700;color:var(--pri);line-height:1.3}
-.card p{font-size:.9rem;color:var(--soft)}
-.card .det{margin-top:auto;background:var(--bg2);border-radius:10px;padding:12px 14px}
-.card .det small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pri);margin-bottom:4px}
+/* ---------- TEXTO CON PUNTOS ---------- */
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:start}
+.pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;margin-top:44px;counter-reset:pt}
+.pt{counter-increment:pt}
+.pt::before{content:counter(pt, decimal-leading-zero);display:block;font-size:.78rem;font-weight:600;color:var(--acc);margin-bottom:6px}
+.pt h3{font-size:1.02rem;font-weight:600;color:var(--pri);margin-bottom:4px}
+.pt p{font-size:.92rem;color:var(--soft)}
 
-/* EQUIPO */
-.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
-.member{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px 20px;text-align:center;break-inside:avoid}
-.member .f-circle{width:112px;margin:0 auto 14px}
-.initials{width:112px;height:112px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--pri),var(--acc));color:#fff;font-weight:800;font-size:1.6rem}
-.member h3{font-size:.98rem;font-weight:700;color:var(--pri)}
-.member .cargo{font-size:.82rem;font-weight:600;color:var(--acc);margin-top:4px}
-.member .area{font-size:.8rem;color:var(--soft);margin-top:8px}
-.member .mlinks{display:flex;gap:10px;justify-content:center;margin-top:10px;font-size:.8rem;flex-wrap:wrap}
+/* ---------- TARJETAS (sin cajas: regla superior) ---------- */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:44px 40px;margin-top:44px}
+.col{border-top:2px solid var(--pri);padding-top:20px;display:flex;flex-direction:column;gap:10px;break-inside:avoid}
+.col .frame{margin-bottom:6px}
+.col .cat{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.col h3{font-size:1.05rem;font-weight:600;color:var(--pri);line-height:1.35}
+.col p{font-size:.92rem;color:var(--soft)}
+.col .det{margin-top:6px;padding-left:14px;border-left:2px solid var(--acc)}
+.col .det small{display:block;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--pri);margin-bottom:2px}
+.col .det p{font-size:.88rem}
 
-/* LISTA */
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
-.li{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;break-inside:avoid;display:flex;flex-direction:column}
-.li .f-16x10{border-radius:0}
-.li .in{padding:20px}
-.li h3{font-size:1.02rem;font-weight:700;color:var(--pri)}
-.li .who{font-size:.8rem;font-weight:600;color:var(--acc);margin:4px 0 8px}
-.li p{font-size:.9rem;color:var(--soft)}
+/* ---------- EQUIPO ---------- */
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:48px 32px;margin-top:48px}
+.member{text-align:center;break-inside:avoid}
+.member .f-circle,.initials{width:128px;height:128px;margin:0 auto 18px}
+.initials{border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--pri);color:#fff;font-weight:500;font-size:1.7rem;letter-spacing:.04em}
+.member h3{font-size:.98rem;font-weight:600;color:var(--pri);line-height:1.35;text-wrap:balance}
+.member .cargo{font-size:.82rem;font-weight:500;color:var(--acc);margin-top:6px;text-wrap:balance}
+.member .area{font-size:.8rem;color:var(--soft);margin-top:6px;text-wrap:balance}
+.member .ml{margin-top:8px;font-size:.8rem;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
-/* ACORDEÓN */
-.acc{display:grid;gap:10px;margin-top:28px;max-width:900px}
-.acc details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;break-inside:avoid}
-.acc summary{cursor:pointer;font-weight:700;color:var(--pri);list-style:none;display:flex;gap:12px;align-items:baseline}
+/* ---------- LISTA (filas con línea divisoria) ---------- */
+.rows{margin-top:40px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;padding:28px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.row.img{grid-template-columns:200px minmax(0,1fr) minmax(0,1.3fr)}
+.row h3{font-size:1.04rem;font-weight:600;color:var(--pri);line-height:1.35}
+.row .who{font-size:.8rem;color:var(--acc);font-weight:500;margin-top:6px}
+.row p{font-size:.93rem;color:var(--soft)}
+
+/* ---------- ACORDEÓN ---------- */
+.acc{margin-top:40px;border-top:1px solid var(--line);max-width:920px}
+.acc details{border-bottom:1px solid var(--line);padding:20px 0;break-inside:avoid}
+.acc summary{cursor:pointer;list-style:none;display:flex;gap:18px;align-items:baseline;font-weight:600;color:var(--pri);font-size:1rem}
 .acc summary::-webkit-details-marker{display:none}
-.acc summary::after{content:"▾";margin-left:auto;color:var(--faint)}
-.acc details[open] summary::after{content:"▴"}
-.acc code{font-family:inherit;font-size:.72rem;font-weight:700;color:var(--acc);letter-spacing:.06em}
-.acc p{margin-top:10px;color:var(--soft);font-size:.92rem}
+.acc summary code{font-family:inherit;font-size:.74rem;font-weight:600;color:var(--acc);letter-spacing:.06em;min-width:56px}
+.acc summary::after{content:"+";margin-left:auto;color:var(--acc);font-weight:400;font-size:1.3rem;line-height:1}
+.acc details[open] summary::after{content:"–"}
+.acc details p{margin:10px 0 0 74px;color:var(--soft);font-size:.93rem;max-width:68ch}
 
-/* MÉTRICAS */
-.met-img{margin-top:24px;max-width:420px}
-.met-img .frame{background:transparent}
+/* ---------- MÉTRICAS ---------- */
+.met-img{margin-top:40px;max-width:360px}
 
-/* TABLA */
-.tbl{width:100%;border-collapse:collapse;margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:.9rem}
-.tbl th{background:var(--pri);color:#fff;text-align:left;padding:12px 16px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
-.tbl td{padding:12px 16px;border-top:1px solid var(--line);color:var(--soft);vertical-align:top}
-.tbl td:first-child{font-weight:700;color:var(--pri)}
+/* ---------- TABLA (solo líneas horizontales) ---------- */
+.tbl-wrap{margin-top:40px;overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th{text-align:left;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);padding:0 20px 14px 0;border-bottom:2px solid var(--pri)}
+.tbl td{padding:18px 20px 18px 0;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+.tbl td:first-child{font-weight:600;color:var(--pri);white-space:nowrap;width:1%}
 .tbl tr{break-inside:avoid}
 
-/* CONTACTO */
-.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:28px}
-.cbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;break-inside:avoid}
-.cbox small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
-.cbox div{font-weight:600;color:var(--pri);margin-top:4px;word-break:break-word}
+/* ---------- CONTACTO ---------- */
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 40px;margin-top:44px}
+.dl small{display:block;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+.dl div{font-weight:500;color:var(--pri);font-size:.98rem}
+.dl a{color:var(--pri);border-bottom:1.5px solid var(--acc)}
+.dl a:hover{text-decoration:none;color:var(--acc)}
+.nb{white-space:nowrap}
 
-footer{border-top:1px solid var(--line);padding:36px 0;color:var(--soft);font-size:.85rem}
+/* ---------- PIE ---------- */
+footer{background:var(--pri);color:rgba(255,255,255,.78);padding:40px 0;font-size:.84rem}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
-.admin-link{background:none;border:none;color:var(--faint);font-size:.8rem;cursor:pointer;font-family:inherit}
-.admin-link:hover{color:var(--pri)}
+.admin-link{background:none;border:none;color:rgba(255,255,255,.55);font-size:.8rem;cursor:pointer;font-family:inherit}
+.admin-link:hover{color:#fff}
 
-/* ===================== ADMINISTRACIÓN ===================== */
-.modal-bg{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:100;align-items:center;justify-content:center;padding:16px}
-.modal-bg.open{display:flex}
-.modal{background:#fff;border-radius:16px;padding:30px;width:100%;max-width:400px}
-.modal h3{font-size:1.15rem;margin-bottom:16px;color:var(--pri)}
-.fld{margin-bottom:12px}
-.fld label{display:block;font-size:.76rem;font-weight:600;color:var(--soft);margin-bottom:4px}
-.fld input,.fld textarea,.fld select{width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:.88rem;color:var(--ink);background:#fff}
-.fld textarea{resize:vertical;min-height:60px}
-.fld .hint{font-size:.7rem;color:var(--faint);margin-top:3px}
-.err{color:#dc2626;font-size:.84rem;min-height:1.2em;margin:6px 0}
-
-.adminbar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:90;background:var(--ink);color:#fff;padding:10px 20px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.adminbar.open{display:flex}
-.adminbar .btn{padding:8px 16px;font-size:.84rem}
-.btn-w{border:1.5px solid rgba(255,255,255,.4);color:#fff;background:transparent}
-
-.panel-bg{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:110}
-.panel-bg.open{display:block}
-.panel{position:absolute;inset:16px;max-width:1180px;margin:0 auto;background:#fff;border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
-.ph{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);gap:12px;flex-wrap:wrap}
-.ph h3{font-size:1.05rem;color:var(--pri)}
-.pbody{flex:1;display:grid;grid-template-columns:300px 1fr;min-height:0}
-.plist{border-right:1px solid var(--line);overflow-y:auto;padding:14px;background:var(--bg2)}
-.pedit{overflow-y:auto;padding:22px 26px}
-.pfoot{display:flex;gap:10px;align-items:center;padding:12px 22px;border-top:1px solid var(--line);flex-wrap:wrap}
-.srow{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 12px;margin-bottom:8px;cursor:pointer}
-.srow.sel{border-color:var(--acc);box-shadow:0 0 0 2px rgba(14,124,134,.15)}
-.srow.off{opacity:.5}
-.srow .nm{flex:1;font-size:.82rem;font-weight:600;color:var(--pri);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.srow .tp{display:block;font-size:.68rem;color:var(--faint);font-weight:500}
-.ib{border:1px solid var(--line);background:#fff;border-radius:6px;width:26px;height:26px;cursor:pointer;font-size:.8rem;line-height:1;color:var(--soft);flex-shrink:0}
-.ib:hover{border-color:var(--pri);color:var(--pri)}
-.ib.del:hover{border-color:#dc2626;color:#dc2626}
-.addsec{display:flex;gap:6px;margin-top:10px}
-.addsec select{flex:1;padding:7px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:.8rem}
-.item{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px;background:var(--bg2)}
-.item-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px}
-.item-h strong{font-size:.8rem;color:var(--pri)}
-.addit{width:100%;border:1.5px dashed var(--line);background:none;border-radius:10px;padding:10px;font-weight:600;color:var(--acc);cursor:pointer;font-family:inherit;font-size:.85rem;margin-bottom:14px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-.imgctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.imgctl .pv{width:110px;flex-shrink:0;border:1px solid var(--line)}
-.imgctl .pv.f-circle{width:72px}
-.up{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.78rem;font-weight:600;color:var(--acc);cursor:pointer;background:#fff}
-.up:hover{border-color:var(--acc)}
-.msg{font-size:.85rem;font-weight:600}
-.msg.ok{color:#16a34a}.msg.bad{color:#dc2626}
-.demo{background:#fff7ed;color:#9a3412;font-size:.78rem;padding:8px 22px;border-bottom:1px solid #fed7aa}
-.sep{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:18px 0 8px}
-
+/* ---------- RESPONSIVO ---------- */
+@media(max-width:980px){
+  .links{gap:16px}.links a{font-size:.8rem}
+  .dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:860px){
-  .hero-grid,.two{grid-template-columns:1fr}
-  .links{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:18px;border-bottom:1px solid var(--line);gap:14px}
+  .wrap{padding:0 22px}
+  .sec{padding:68px 0}
+  .hero{padding:72px 0 60px}
+  .hero-grid,.two{grid-template-columns:1fr;gap:36px}
+  .pts{grid-template-columns:1fr}
+  .row,.row.img{grid-template-columns:1fr;gap:10px}
+  .row.img .frame{max-width:320px}
+  .links{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;padding:20px 22px;border-bottom:1px solid var(--line);gap:14px}
   .links.open{display:flex}
   .burger{display:block}
   .tools{display:none}
-  .pbody{grid-template-columns:1fr}
-  .plist{max-height:34vh;border-right:none;border-bottom:1px solid var(--line)}
-  .grid2{grid-template-columns:1fr}
+  .stat{padding-right:12px}
+  .stat + .stat{padding-left:16px}
+  .acc details p{margin-left:0}
+  .tbl td:first-child{white-space:normal}
+}
+@media(max-width:560px){
+  .dl{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(odd){border-left:none;padding-left:0}
+  .team{grid-template-columns:1fr 1fr;gap:36px 18px}
+  .member .f-circle,.initials{width:104px;height:104px}
 }
 
+/* ===================== ADMINISTRACIÓN ===================== */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:120;align-items:center;justify-content:center;padding:16px}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:12px;padding:30px;width:100%;max-width:420px}
+.modal h3{font-size:1.1rem;font-weight:600;margin-bottom:16px;color:var(--pri)}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:.74rem;font-weight:500;color:var(--soft);margin-bottom:4px}
+.fld input,.fld textarea,.fld select{width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:.86rem;color:var(--ink);background:#fff}
+.fld textarea{resize:vertical;min-height:62px}
+.fld input[type=color]{padding:2px;height:38px;cursor:pointer}
+.hint{font-size:.7rem;color:var(--faint);margin-top:3px}
+.err{color:#dc2626;font-size:.84rem;min-height:1.2em;margin:6px 0}
+.adminbar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:90;background:#111827;color:#fff;padding:10px 20px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.86rem}
+.adminbar.open{display:flex}
+.adminbar .btn{padding:8px 16px;font-size:.82rem}
+.btn-w{background:transparent;border:1.5px solid rgba(255,255,255,.4)}
+.btn-ghost{background:#fff;color:var(--pri);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--pri);filter:none}
+.panel-bg{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:110}
+.panel-bg.open{display:block}
+.panel{position:absolute;inset:16px;max-width:1220px;margin:0 auto;background:#fff;border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);gap:12px;flex-wrap:wrap}
+.ph h3{font-size:1.02rem;font-weight:600;color:var(--pri)}
+.pbody{flex:1;display:grid;grid-template-columns:320px 1fr;min-height:0}
+.plist{border-right:1px solid var(--line);overflow-y:auto;padding:14px;background:#f8fafc}
+.pedit{overflow-y:auto;padding:22px 28px}
+.pfoot{display:flex;gap:10px;align-items:center;padding:12px 22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.srow{display:flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 7px 8px 6px;margin-bottom:7px;cursor:pointer}
+.srow.sel{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb, var(--acc) 22%, transparent)}
+.srow.off{opacity:.5}
+.srow.drag-over{border-top:3px solid var(--acc)}
+.grip{cursor:grab;color:var(--faint);font-size:.9rem;padding:0 4px;user-select:none}
+.srow .nm{flex:1;font-size:.8rem;font-weight:500;color:var(--pri);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow .tp{display:block;font-size:.66rem;color:var(--faint);font-weight:400}
+.ib{border:1px solid var(--line);background:#fff;border-radius:5px;min-width:25px;height:25px;cursor:pointer;font-size:.76rem;line-height:1;color:var(--soft);flex-shrink:0;padding:0 5px;font-family:inherit}
+.ib:hover{border-color:var(--pri);color:var(--pri)}
+.ib.del:hover{border-color:#dc2626;color:#dc2626}
+.addsec{display:flex;gap:6px;margin-top:12px}
+.addsec select{flex:1;padding:7px;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:.78rem}
+.item{border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:10px;background:#f8fafc}
+.item-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px}
+.item-h strong{font-size:.78rem;font-weight:600;color:var(--pri)}
+.addit{width:100%;border:1.5px dashed var(--line);background:none;border-radius:8px;padding:10px;font-weight:500;color:var(--acc);cursor:pointer;font-family:inherit;font-size:.82rem;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:0 12px}
+.imgctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.imgctl .pv{width:112px;flex-shrink:0;border:1px solid var(--line)}
+.imgctl .pv.f-circle{width:72px}
+.imgctl .pv.f-free{aspect-ratio:16/10;background:#f1f5f9}
+.up{display:inline-block;border:1.5px solid var(--line);border-radius:6px;padding:5px 12px;font-size:.76rem;font-weight:500;color:var(--acc);cursor:pointer;background:#fff;font-family:inherit}
+.up:hover{border-color:var(--acc)}
+.msg{font-size:.84rem;font-weight:500}
+.msg.ok{color:#16a34a}.msg.bad{color:#dc2626}
+.sep{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:20px 0 8px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.preset{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff;cursor:pointer;font-family:inherit;font-size:.78rem;color:var(--ink)}
+.preset:hover{border-color:var(--pri)}
+.sw{display:inline-flex;border-radius:4px;overflow:hidden}
+.sw i{width:14px;height:18px;display:block}
+/* recorte */
+.crop-box{position:relative;margin:0 auto;touch-action:none;cursor:grab;background:#e5e7eb;overflow:hidden;border-radius:6px}
+.crop-box canvas{display:block}
+.crop-mask{position:absolute;inset:0;pointer-events:none;border-radius:50%;box-shadow:0 0 0 2000px rgba(255,255,255,.55)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;max-height:56vh;overflow-y:auto;margin:10px 0}
+.gal figure{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f8fafc;cursor:pointer}
+.gal figure:hover{border-color:var(--acc)}
+.gal img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.gal figcaption{display:flex;justify-content:space-between;align-items:center;padding:4px 6px;font-size:.66rem;color:var(--faint)}
+@media(max-width:860px){ .pbody{grid-template-columns:1fr} .plist{max-height:34vh;border-right:none;border-bottom:1px solid var(--line)} .grid2,.grid4{grid-template-columns:1fr 1fr} }
+
 /* ===================== IMPRESIÓN / PDF ===================== */
+@page{ @bottom-left{content:"Urobienestar · Portafolio institucional";font-family:Poppins,sans-serif;font-size:7.5pt;color:#8a94a3}
+       @bottom-right{content:counter(page) " / " counter(pages);font-family:Poppins,sans-serif;font-size:7.5pt;color:#8a94a3} }
 @media print{
-  nav.top,footer .admin-link,.adminbar,.panel-bg,.modal-bg,.no-print{display:none!important}
-  body{font-size:10.5pt;background:#fff}
+  nav.top,footer,.adminbar,.panel-bg,.modal-bg,.no-print{display:none!important}
+  html,body{background:#fff}
+  body{font-size:9.6pt;line-height:1.55}
   .wrap{max-width:none;padding:0}
-  .sec{padding:0 0 10mm 0;background:#fff!important}
-  .sec + .sec{padding-top:6mm}
-  .hero{background:#eef3f9!important;padding:12mm 8mm!important;border-radius:4mm}
-  h2{font-size:17pt}
-  .hero h1{font-size:24pt}
-  .card,.member,.li,.cbox,.stat,.acc details,.feat div,.tbl tr{break-inside:avoid;page-break-inside:avoid}
-  h2,.eyebrow{break-after:avoid;page-break-after:avoid}
+  .sec,.sec.alt{padding:9mm 0 0;border-top:none;background:#fff!important}
+  .sh{margin-bottom:2mm}
+  h2{font-size:16pt;max-width:none;margin-bottom:3mm}
+  .lead{font-size:10pt;max-width:none}
+  .mt{margin-top:5mm}
+  /* portada = página propia */
+  .hero{background:var(--tint)!important;padding:22mm 14mm!important;min-height:247mm;display:flex;flex-direction:column;justify-content:center;break-after:page;page-break-after:always}
+  .hero h1{font-size:28pt;max-width:none}
+  .hero .lead{font-size:12pt}
+  .hero-img .frame{max-height:80mm}
+  .stats{margin-top:12mm}
+  .stat b{font-size:15pt}
+  /* rejillas fijas para que nada cambie de tamaño */
+  .pts{gap:5mm 9mm;margin-top:6mm}
+  .cols{grid-template-columns:repeat(2,1fr);gap:7mm 9mm;margin-top:6mm}
+  .team{grid-template-columns:repeat(4,1fr);gap:7mm 5mm;margin-top:6mm}
+  .member .f-circle,.initials{width:26mm;height:26mm;margin-bottom:3mm}
+  .initials{font-size:12pt}
+  .row{padding:4mm 0;gap:7mm}
+  .row.img{grid-template-columns:38mm 1fr 1.3fr}
+  .f-16x10{width:100%}
+  .dl{grid-template-columns:repeat(3,1fr);gap:5mm 8mm;margin-top:6mm}
+  .acc,.rows,.tbl-wrap{margin-top:5mm}
+  .acc details{padding:3mm 0}
   .acc summary::after{content:""}
-  /* tamaños fijos para que las imágenes no se deformen ni cambien de escala */
-  .member .f-circle,.initials{width:26mm;height:26mm}
-  .initials{font-size:14pt}
-  .cards{grid-template-columns:repeat(2,1fr);gap:5mm}
-  .team{grid-template-columns:repeat(3,1fr);gap:5mm}
-  .list{grid-template-columns:repeat(2,1fr);gap:5mm}
-  .cgrid{grid-template-columns:repeat(3,1fr)}
-  .stats{grid-template-columns:repeat(4,1fr);margin-top:8mm}
-  a{color:inherit}
-  /* Modo 16:9: cada sección empieza en una diapositiva nueva */
-  body.print-h .sec{break-before:page;page-break-before:always}
-  body.print-h .sec:first-of-type{break-before:auto;page-break-before:auto}
-  body.print-h .cards{grid-template-columns:repeat(4,1fr)}
-  body.print-h .team{grid-template-columns:repeat(4,1fr)}
-  body.print-h .list{grid-template-columns:repeat(4,1fr)}
-  body.print-h .hero-grid{grid-template-columns:1.4fr 1fr}
+  .acc details p{margin-left:18mm}
+  .tbl-wrap{overflow:visible}
+  .tbl td{padding:3mm 4mm 3mm 0}
+  .met-img{max-width:60mm}
+  .col,.member,.row,.pt,.stat,.acc details,.tbl tr,.dl > div{break-inside:avoid;page-break-inside:avoid}
+  h2,.sh{break-after:avoid;page-break-after:avoid}
+  a{color:inherit;border:none!important}
+  /* 16:9 — una sección por diapositiva */
+  body.print-h{font-size:10pt}
+  body.print-h .hero{min-height:166mm;padding:16mm 18mm!important}
+  body.print-h .sec{break-before:page;page-break-before:always;padding-top:2mm}
+  body.print-h .hero + .sec{break-before:auto;page-break-before:auto}
+  body.print-h h2{font-size:18pt}
+  body.print-h .cols{grid-template-columns:repeat(4,1fr)}
+  body.print-h .team{grid-template-columns:repeat(7,1fr);gap:5mm 3mm}
+  body.print-h .member .f-circle,body.print-h .initials{width:24mm;height:24mm}
+  body.print-h .pts{grid-template-columns:repeat(4,1fr)}
+  body.print-h .rows{display:grid;grid-template-columns:1fr 1fr;column-gap:10mm}
+  body.print-h .row,body.print-h .row.img{grid-template-columns:1fr;gap:1mm;padding:2.5mm 0}
+  body.print-h .row.img .frame{display:none}
+  body.print-h .hero-grid{grid-template-columns:1.35fr 1fr}
+  body.print-h .two{grid-template-columns:1.25fr 1fr}
 }
 </style>
 </head>
@@ -419,10 +513,10 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--soft);font-si
     <a href="#" class="brand" id="brand"></a>
     <div class="links" id="links"></div>
     <div class="tools">
-      <button class="chip-btn" onclick="exportarPDF('v')" title="Documento A4 vertical">PDF vertical</button>
-      <button class="chip-btn" onclick="exportarPDF('h')" title="Presentación 16:9, una sección por página">PDF 16:9</button>
+      <button class="tbtn" onclick="exportarPDF('v')" title="Documento A4 vertical">↓ PDF vertical</button>
+      <button class="tbtn" onclick="exportarPDF('h')" title="Presentación 16:9, una sección por página">↓ PDF 16:9</button>
     </div>
-    <button class="burger" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
+    <button class="burger" onclick="document.getElementById('links').classList.toggle('open')" aria-label="Menú">☰</button>
   </div>
 </nav>
 
@@ -435,46 +529,70 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--soft);font-si
   </div>
 </footer>
 
-<!-- LOGIN -->
+<!-- ACCESO -->
 <div class="modal-bg" id="login" onclick="if(event.target===this)cerrarLogin()">
   <div class="modal">
     <h3>Acceso administrador</h3>
     <div class="fld"><label>Correo</label><input type="email" id="lmail" autocomplete="username"></div>
     <div class="fld"><label>Contraseña</label><input type="password" id="lpass" autocomplete="current-password" onkeydown="if(event.key==='Enter')ingresar()"></div>
     <div class="err" id="lerr"></div>
-    <button class="btn btn-pri" style="width:100%" onclick="ingresar()">Ingresar</button>
+    <button class="btn" style="width:100%" onclick="ingresar()">Ingresar</button>
     <p style="text-align:center;margin-top:12px"><a href="#" onclick="event.preventDefault();recuperar()" style="font-size:.82rem">¿Olvidaste tu contraseña?</a></p>
+  </div>
+</div>
+
+<!-- RECORTE DE IMAGEN -->
+<div class="modal-bg" id="cropm">
+  <div class="modal" style="max-width:560px">
+    <h3>Ajustar imagen al marco</h3>
+    <p class="hint" style="margin-bottom:12px">Arrastra la imagen para moverla. Usa el control para acercar o alejar.</p>
+    <div class="crop-box" id="cropbox"><canvas id="cropcv"></canvas><div class="crop-mask" id="cropmask"></div></div>
+    <div class="fld" style="margin-top:14px"><label>Acercar</label><input type="range" id="cropzoom" min="1" max="4" step="0.01" value="1" oninput="cropZoom(this.value)"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="cerrarCrop()">Cancelar</button>
+      <button class="btn" onclick="aplicarCrop()">Aplicar</button>
+    </div>
+  </div>
+</div>
+
+<!-- GALERÍA -->
+<div class="modal-bg" id="galm" onclick="if(event.target===this)cerrarGal()">
+  <div class="modal" style="max-width:720px">
+    <h3>Galería de imágenes guardadas</h3>
+    <p class="hint">Haz clic en una imagen para usarla. La papelera la borra de forma definitiva.</p>
+    <div class="gal" id="galgrid"></div>
+    <div style="text-align:right"><button class="btn btn-ghost" onclick="cerrarGal()">Cerrar</button></div>
   </div>
 </div>
 
 <!-- BARRA ADMIN -->
 <div class="adminbar" id="adminbar">
-  <span style="font-size:.86rem">Modo administrador</span>
+  <span>Modo administrador</span>
   <div style="display:flex;gap:8px">
-    <button class="btn btn-pri" onclick="abrirPanel()">Editar contenido</button>
+    <button class="btn" onclick="abrirPanel()">Editar contenido</button>
     <button class="btn btn-w" onclick="salir()">Cerrar sesión</button>
   </div>
 </div>
 
-<!-- PANEL DE EDICIÓN -->
+<!-- PANEL -->
 <div class="panel-bg" id="panelbg">
   <div class="panel">
     <div class="ph">
       <h3>Editar sitio</h3>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="chip-btn" onclick="exportarJSON()">Descargar respaldo</button>
-        <label class="chip-btn">Restaurar respaldo<input type="file" accept=".json" style="display:none" onchange="importarJSON(this)"></label>
-        <button class="ib" style="width:32px;height:32px" onclick="cerrarPanel()">✕</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        <button class="ib" onclick="cargarBase()" title="Reemplaza las secciones por el contenido base">Cargar contenido base</button>
+        <button class="ib" onclick="exportarJSON()">Descargar respaldo</button>
+        <label class="ib" style="display:inline-flex;align-items:center">Restaurar respaldo<input type="file" accept=".json" style="display:none" onchange="importarJSON(this)"></label>
+        <button class="ib" style="width:30px;height:30px" onclick="cerrarPanel()">✕</button>
       </div>
     </div>
-    <div class="demo" id="demo" style="display:none">Modo demostración: Firebase aún no está configurado. Los cambios se guardan solo en este navegador.</div>
     <div class="pbody">
       <div class="plist" id="plist"></div>
       <div class="pedit" id="pedit"></div>
     </div>
     <div class="pfoot">
-      <button class="btn btn-pri" onclick="guardar()">Guardar y publicar</button>
-      <button class="btn btn-sec" onclick="cerrarPanel()">Cancelar</button>
+      <button class="btn" onclick="guardar()">Guardar y publicar</button>
+      <button class="btn btn-ghost" onclick="cerrarPanel()">Cancelar</button>
       <span class="msg" id="msg"></span>
     </div>
   </div>
@@ -484,56 +602,55 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--soft);font-si
 /* ============================ ESTADO ============================ */
 const clonar = o => JSON.parse(JSON.stringify(o));
 let DATA = clonar(DATOS_INICIALES);
-let IMG = {};             // id → dataURL (imágenes guardadas en la base de datos)
+let IMG = {};
 let fb = null, usuario = null, draft = null, sel = "general";
 const configurado = FIREBASE_CONFIG.projectId && FIREBASE_CONFIG.projectId !== "PEGA_AQUI";
 
 /* ============================ UTILIDADES ============================ */
 const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const rf = v => !v ? "" : (String(v).startsWith("img:") ? (IMG[v.slice(4)] || "") : v);
-// Iniciales: nombre + primer apellido (4+ palabras) o nombre + última palabra
 const ini = n => { const w = String(n||"").split(",")[0].replace(/^(Dr\.|Dra\.)\s*/i,"").split(/\s+/).filter(Boolean);
   if (!w.length) return ""; const b = w.length >= 4 ? w[2] : w[w.length-1]; return (w[0][0] + (w.length>1 ? b[0] : "")).toUpperCase(); };
 const nuevoId = () => "s" + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
 function getPath(o, p){ return p.split(".").reduce((a,k)=>a==null?a:a[k], o); }
-function setPath(o, p, v){ const k=p.split("."); let x=o; for(let i=0;i<k.length-1;i++) x=x[k[i]]; x[k[k.length-1]]=v; }
-function frame(src, forma, alt){
-  const s = rf(src); if (!s) return "";
-  return `<div class="frame ${forma}"><img src="${esc(s)}" alt="${esc(alt||"")}" loading="eager"></div>`;
-}
-// Firestore no admite listas dentro de listas: las filas de tabla se guardan como {c:[...]}
+function setPath(o, p, v){ const k=p.split("."); let x=o; for(let i=0;i<k.length-1;i++){ if(x[k[i]]==null) x[k[i]]={}; x=x[k[i]]; } x[k[k.length-1]]=v; }
+// Correos, teléfonos y URLs no se parten en dos renglones
+const nb = v => /@|^\+?\d[\d\s]+$|^[\w-]+\.[a-z]{2,}/i.test(String(v)) ? `<span class="nb">${esc(v)}</span>` : esc(v);
+function frame(src, forma, alt){ const s = rf(src); return s ? `<div class="frame ${forma}"><img src="${esc(s)}" alt="${esc(alt||"")}"></div>` : ""; }
+function cab(n, txt){ return `<div class="sh">${n?`<span class="num">${String(n).padStart(2,"0")}</span>`:""}<span class="bar"></span>${txt?`<span class="eb">${esc(txt)}</span>`:""}</div>`; }
+function paleta(){ const p = (DATA.general && DATA.general.paleta) || {}; return Object.assign({}, PALETAS["Azul clínico"], p); }
+function aplicarPaleta(p){ const r = document.documentElement.style; r.setProperty("--pri",p.pri); r.setProperty("--acc",p.acc); r.setProperty("--tint",p.tint); r.setProperty("--ink",p.ink); }
+// Firestore no admite listas dentro de listas
 function aFirestore(o){ (o.secciones||[]).forEach(s => { if (Array.isArray(s.filas)) s.filas = s.filas.map(f => Array.isArray(f) ? { c: f } : f); }); return o; }
 function deFirestore(o){ (o.secciones||[]).forEach(s => { if (Array.isArray(s.filas)) s.filas = s.filas.map(f => (f && Array.isArray(f.c)) ? f.c : (Array.isArray(f) ? f : [])); }); return o; }
-function eyebrow(n, txt){ return txt ? `<div class="eyebrow">${n ? String(n).padStart(2,"0")+" · " : ""}${esc(txt)}</div>` : ""; }
+// Datos antiguos (colorPrimario/colorAcento) → paleta
+function migrar(o){ const g = o.general || (o.general = {}); if (!g.paleta) g.paleta = Object.assign({}, PALETAS["Azul clínico"], g.colorPrimario ? { pri: g.colorPrimario } : {}, g.colorAcento ? { acc: g.colorAcento } : {}); return o; }
 
-/* ============================ TIPOS DE SECCIÓN ============================
-   Cada tipo define: nombre, campos del editor y contenido por defecto.
-   Tipos de campo: text, area, lines (lista, una por línea), img (marco),
-   items (lista de objetos), tabla.                                        */
+/* ============================ TIPOS DE SECCIÓN ============================ */
 const TIPOS = {
   hero: { nombre: "Portada",
-    campos: [["etiqueta","text","Línea superior"],["titulo","text","Título"],["texto","area","Texto"],["chips","lines","Etiquetas (una por línea)"],
+    campos: [["etiqueta","text","Línea superior"],["titulo","area","Título principal"],["texto","area","Texto"],["chips","lines","Procedimientos destacados (uno por línea)"],
       ["botones","items","Botones",[["texto","text","Texto"],["url","text","Enlace"]]],
       ["stats","items","Cifras",[["valor","text","Valor"],["label","text","Descripción"]]],
-      ["imagen","img","Imagen o logo (lado derecho)","f-free"]],
+      ["imagen","img","Imagen o logo (derecha)","f-free"]],
     nuevo: () => ({ etiqueta:"", titulo:"Nuevo título", texto:"", chips:[], botones:[], stats:[], imagen:"" }) },
-  texto: { nombre: "Texto con puntos",
+  texto: { nombre: "Texto con puntos numerados",
     campos: [["etiqueta","text","Etiqueta"],["titulo","text","Título"],["parrafo","area","Párrafo"],
       ["items","items","Puntos",[["titulo","text","Título"],["texto","area","Texto"]]],["imagen","img","Imagen (derecha)","f-16x10"]],
     nuevo: () => ({ etiqueta:"Nueva sección", titulo:"Título", parrafo:"", items:[], imagen:"" }) },
-  tarjetas: { nombre: "Tarjetas",
-    campos: [["etiqueta","text","Etiqueta"],["titulo","text","Título"],["subtitulo","area","Subtítulo"],
-      ["items","items","Tarjetas",[["imagen","img","Imagen","f-16x10"],["categoria","text","Categoría"],["titulo","text","Título"],["texto","area","Texto"],["detalleTitulo","text","Título del recuadro"],["detalle","area","Texto del recuadro"]]]],
+  tarjetas: { nombre: "Columnas destacadas",
+    campos: [["etiqueta","text","Etiqueta"],["titulo","text","Título"],["subtitulo","area","Texto introductorio"],
+      ["items","items","Columnas",[["imagen","img","Imagen","f-16x10"],["categoria","text","Categoría"],["titulo","text","Título"],["texto","area","Texto"],["detalleTitulo","text","Título de la nota"],["detalle","area","Nota destacada"]]]],
     nuevo: () => ({ etiqueta:"Nueva sección", titulo:"Título", subtitulo:"", items:[] }) },
   equipo: { nombre: "Equipo (fotos en círculo)",
-    campos: [["etiqueta","text","Etiqueta"],["titulo","text","Título"],["subtitulo","area","Subtítulo"],
-      ["items","items","Personas",[["foto","img","Foto","f-circle"],["nombre","text","Nombre"],["iniciales","text","Iniciales si no hay foto (opcional)"],["cargo","text","Cargo"],["area","area","Área / subespecialidad"],["links","links","Enlaces (Texto | URL, uno por línea)"]]]],
+    campos: [["etiqueta","text","Etiqueta"],["titulo","text","Título"],["subtitulo","area","Texto introductorio"],
+      ["items","items","Personas",[["foto","img","Foto","f-circle"],["nombre","text","Nombre"],["iniciales","text","Iniciales si no hay foto (opcional)"],["cargo","text","Cargo"],["area","area","Área o subespecialidad"],["links","links","Enlaces (Texto | URL, uno por línea)"]]]],
     nuevo: () => ({ etiqueta:"Equipo", titulo:"Título", subtitulo:"", items:[] }) },
-  lista: { nombre: "Lista de servicios / divisiones",
-    campos: [["etiqueta","text","Etiqueta"],["titulo","text","Título"],["subtitulo","area","Subtítulo"],
-      ["items","items","Elementos",[["imagen","img","Imagen","f-16x10"],["titulo","text","Título"],["subtitulo","text","Responsables"],["texto","area","Descripción"]]]],
+  lista: { nombre: "Lista de servicios o divisiones",
+    campos: [["etiqueta","text","Etiqueta"],["titulo","text","Título"],["subtitulo","area","Texto introductorio"],
+      ["items","items","Filas",[["imagen","img","Imagen (opcional)","f-16x10"],["titulo","text","Título"],["subtitulo","text","Responsables"],["texto","area","Descripción"]]]],
     nuevo: () => ({ etiqueta:"Servicios", titulo:"Título", subtitulo:"", items:[] }) },
-  acordeon: { nombre: "Acordeón (desplegables)",
+  acordeon: { nombre: "Desplegables",
     campos: [["etiqueta","text","Etiqueta"],["titulo","text","Título"],["parrafo","area","Párrafo"],
       ["items","items","Desplegables",[["codigo","text","Código"],["titulo","text","Título"],["texto","area","Contenido"]]]],
     nuevo: () => ({ etiqueta:"Nueva sección", titulo:"Título", parrafo:"", items:[] }) },
@@ -541,7 +658,7 @@ const TIPOS = {
     campos: [["etiqueta","text","Etiqueta"],["titulo","text","Título"],["parrafo","area","Párrafo"],
       ["stats","items","Cifras",[["valor","text","Valor"],["label","text","Descripción"]]],
       ["items","items","Destacados",[["titulo","text","Título"],["texto","area","Texto"]]],
-      ["imagen","img","Imagen o logo","f-free"],["boton.texto","text","Texto del botón"],["boton.url","text","Enlace del botón"]],
+      ["imagen","img","Imagen o logo","f-free"],["boton.texto","text","Texto del enlace"],["boton.url","text","Dirección del enlace"]],
     nuevo: () => ({ etiqueta:"Nueva sección", titulo:"Título", parrafo:"", stats:[], items:[], imagen:"", boton:{texto:"",url:""} }) },
   tabla: { nombre: "Tabla",
     campos: [["etiqueta","text","Etiqueta"],["titulo","text","Título"],["parrafo","area","Párrafo"],["tabla","tabla","Tabla"]],
@@ -554,30 +671,34 @@ const TIPOS = {
 };
 
 /* ============================ RENDER PÚBLICO ============================ */
+const ext = u => /^https?:/.test(u||"") ? ' target="_blank" rel="noopener"' : "";
+const botones = arr => (arr||[]).length ? `<div class="btns no-print">${arr.map((b,i)=> i===0
+  ? `<a class="btn" href="${esc(b.url)}"${ext(b.url)}>${esc(b.texto)}</a>`
+  : `<a class="lnk" href="${esc(b.url)}"${ext(b.url)}>${esc(b.texto)} →</a>`).join("")}</div>` : "";
+const cifras = arr => (arr||[]).length ? `<div class="stats">${arr.map(x=>`<div class="stat"><b>${esc(x.valor)}</b><span>${esc(x.label)}</span></div>`).join("")}</div>` : "";
+const puntos = arr => (arr||[]).length ? `<div class="pts">${arr.map(i=>`<div class="pt"><h3>${esc(i.titulo)}</h3><p>${esc(i.texto)}</p></div>`).join("")}</div>` : "";
+
 const RENDER = {
   hero(s){
-    return `<div class="hero-grid" ${rf(s.imagen) ? "" : 'style="grid-template-columns:1fr"'}><div>
-        ${s.etiqueta ? `<div class="eyebrow">${esc(s.etiqueta)}</div>` : ""}
+    const img = rf(s.imagen);
+    return `<div class="hero-grid ${img?"":"solo"}"><div>
+        ${s.etiqueta ? `<div class="eb">${esc(s.etiqueta)}</div>` : ""}
         <h1>${esc(s.titulo)}</h1>
         ${s.texto ? `<p class="lead">${esc(s.texto)}</p>` : ""}
-        ${(s.chips||[]).length ? `<div class="chips">${s.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div>` : ""}
-        ${(s.botones||[]).length ? `<div class="hero-btns no-print">${s.botones.map((b,i)=>`<a class="btn ${i?"btn-sec":"btn-pri"}" href="${esc(b.url)}"${/^https?:/.test(b.url)?' target="_blank" rel="noopener"':""}>${esc(b.texto)}</a>`).join("")}</div>` : ""}
-      </div>
-      ${rf(s.imagen) ? `<div class="hero-img">${frame(s.imagen,"f-free","")}</div>` : ""}
-    </div>
-    ${(s.stats||[]).length ? `<div class="stats">${s.stats.map(x=>`<div class="stat"><b>${esc(x.valor)}</b><span>${esc(x.label)}</span></div>`).join("")}</div>` : ""}`;
+        ${(s.chips||[]).length ? `<div class="tags">${s.chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>` : ""}
+        ${botones(s.botones)}
+      </div>${img ? `<div class="hero-img">${frame(s.imagen,"f-free","")}</div>` : ""}</div>
+      ${cifras(s.stats)}`;
   },
   texto(s,n){
     const img = rf(s.imagen);
-    return `${eyebrow(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>
-      <div class="${img?"two":""}"><div>
-        ${s.parrafo ? `<p class="p">${esc(s.parrafo)}</p>` : ""}
-        ${(s.items||[]).length ? `<div class="feat">${s.items.map(i=>`<div><h3>${esc(i.titulo)}</h3><p>${esc(i.texto)}</p></div>`).join("")}</div>` : ""}
-      </div>${img ? frame(s.imagen,"f-16x10","") : ""}</div>`;
+    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>
+      <div class="${img?"two":""}"><div>${s.parrafo?`<p class="lead">${esc(s.parrafo)}</p>`:""}</div>${img?frame(s.imagen,"f-16x10",""):""}</div>
+      ${puntos(s.items)}`;
   },
   tarjetas(s,n){
-    return `${eyebrow(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.subtitulo?`<p class="sub">${esc(s.subtitulo)}</p>`:`<div style="height:24px"></div>`}
-      <div class="cards">${(s.items||[]).map(c=>`<div class="card">
+    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.subtitulo?`<p class="lead">${esc(s.subtitulo)}</p>`:""}
+      <div class="cols">${(s.items||[]).map(c=>`<div class="col">
         ${frame(c.imagen,"f-16x10","")}
         ${c.categoria?`<div class="cat">${esc(c.categoria)}</div>`:""}
         ${c.titulo?`<h3>${esc(c.titulo)}</h3>`:""}
@@ -586,59 +707,58 @@ const RENDER = {
       </div>`).join("")}</div>`;
   },
   equipo(s,n){
-    return `${eyebrow(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.subtitulo?`<p class="sub">${esc(s.subtitulo)}</p>`:`<div style="height:24px"></div>`}
+    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.subtitulo?`<p class="lead">${esc(s.subtitulo)}</p>`:""}
       <div class="team">${(s.items||[]).map(m=>`<div class="member">
         ${rf(m.foto) ? frame(m.foto,"f-circle",m.nombre) : `<div class="initials">${esc(m.iniciales || ini(m.nombre))}</div>`}
         <h3>${esc(m.nombre)}</h3>
         ${m.cargo?`<div class="cargo">${esc(m.cargo)}</div>`:""}
         ${m.area?`<div class="area">${esc(m.area)}</div>`:""}
-        ${(m.links||[]).length?`<div class="mlinks no-print">${m.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.texto)}</a>`).join("")}</div>`:""}
+        ${(m.links||[]).length?`<div class="ml no-print">${m.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.texto)}</a>`).join("")}</div>`:""}
       </div>`).join("")}</div>`;
   },
   lista(s,n){
-    return `${eyebrow(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.subtitulo?`<p class="sub">${esc(s.subtitulo)}</p>`:`<div style="height:24px"></div>`}
-      <div class="list">${(s.items||[]).map(i=>`<div class="li">${frame(i.imagen,"f-16x10","")}<div class="in">
-        <h3>${esc(i.titulo)}</h3>${i.subtitulo?`<div class="who">${esc(i.subtitulo)}</div>`:""}<p>${esc(i.texto)}</p></div></div>`).join("")}</div>`;
+    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.subtitulo?`<p class="lead">${esc(s.subtitulo)}</p>`:""}
+      <div class="rows">${(s.items||[]).map(i=>{ const im = rf(i.imagen);
+        return `<div class="row ${im?"img":""}">${im?frame(i.imagen,"f-16x10",""):""}<div><h3>${esc(i.titulo)}</h3>${i.subtitulo?`<div class="who">${esc(i.subtitulo)}</div>`:""}</div><p>${esc(i.texto)}</p></div>`; }).join("")}</div>`;
   },
   acordeon(s,n){
-    return `${eyebrow(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.parrafo?`<p class="p">${esc(s.parrafo)}</p>`:""}
-      <div class="acc">${(s.items||[]).map((i,k)=>`<details${k===0?" open":""}><summary>${i.codigo?`<code>${esc(i.codigo)}</code>`:""}${esc(i.titulo)}</summary><p>${esc(i.texto)}</p></details>`).join("")}</div>`;
+    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.parrafo?`<p class="lead">${esc(s.parrafo)}</p>`:""}
+      <div class="acc">${(s.items||[]).map((i,k)=>`<details${k===0?" open":""}><summary>${i.codigo?`<code>${esc(i.codigo)}</code>`:""}<span>${esc(i.titulo)}</span></summary><p>${esc(i.texto)}</p></details>`).join("")}</div>`;
   },
   metricas(s,n){
     const b = s.boton || {};
-    return `${eyebrow(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.parrafo?`<p class="p">${esc(s.parrafo)}</p>`:""}
-      ${(s.stats||[]).length?`<div class="stats" style="margin-top:28px">${s.stats.map(x=>`<div class="stat"><b>${esc(x.valor)}</b><span>${esc(x.label)}</span></div>`).join("")}</div>`:""}
-      ${(s.items||[]).length?`<div class="feat" style="margin-top:30px">${s.items.map(i=>`<div><h3>${esc(i.titulo)}</h3><p>${esc(i.texto)}</p></div>`).join("")}</div>`:""}
+    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.parrafo?`<p class="lead">${esc(s.parrafo)}</p>`:""}
+      ${cifras(s.stats)}${puntos(s.items)}
       ${rf(s.imagen)?`<div class="met-img">${frame(s.imagen,"f-free","")}</div>`:""}
-      ${b.texto?`<p style="margin-top:22px"><a class="btn btn-sec" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.texto)} ↗</a></p>`:""}`;
+      ${b.texto?`<div class="btns no-print"><a class="lnk" href="${esc(b.url)}"${ext(b.url)}>${esc(b.texto)} →</a></div>`:""}`;
   },
   tabla(s,n){
     const cols = s.columnas || [];
-    return `${eyebrow(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.parrafo?`<p class="p">${esc(s.parrafo)}</p>`:""}
-      <table class="tbl"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead>
-      <tbody>${(s.filas||[]).map(f=>`<tr>${cols.map((_,k)=>`<td>${esc(f[k]||"")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.parrafo?`<p class="lead">${esc(s.parrafo)}</p>`:""}
+      <div class="tbl-wrap"><table class="tbl"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead>
+      <tbody>${(s.filas||[]).map(f=>`<tr>${cols.map((_,k)=>`<td>${esc(f[k]||"")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   },
   contacto(s,n){
-    return `${eyebrow(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.parrafo?`<p class="p">${esc(s.parrafo)}</p>`:""}
-      <div class="cgrid">${(s.datos||[]).map(d=>`<div class="cbox"><small>${esc(d.label)}</small><div>${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.valor)}</a>`:esc(d.valor)}</div></div>`).join("")}</div>
-      ${(s.botones||[]).length?`<div class="hero-btns no-print">${s.botones.map(b=>`<a class="btn btn-pri" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.texto)}</a>`).join("")}</div>`:""}`;
+    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.parrafo?`<p class="lead">${esc(s.parrafo)}</p>`:""}
+      <div class="dl">${(s.datos||[]).map(d=>`<div><small>${esc(d.label)}</small><div>${d.url?`<a href="${esc(d.url)}"${ext(d.url)}>${nb(d.valor)}</a>`:nb(d.valor)}</div></div>`).join("")}</div>
+      ${botones(s.botones)}`;
   }
 };
 
 function render(){
   const g = DATA.general || {};
-  document.documentElement.style.setProperty("--pri", g.colorPrimario || "#0f2d52");
-  document.documentElement.style.setProperty("--acc", g.colorAcento || "#0e7c86");
-  document.title = (g.nombre || "Urobienestar") + (g.descriptor ? " — " + g.descriptor : "");
+  aplicarPaleta(paleta());
+  document.title = (g.nombre ? g.nombre.charAt(0) + g.nombre.slice(1).toLowerCase() : "Urobienestar") + (g.descriptor ? " — " + g.descriptor : "");
   const logo = rf(g.logo);
   document.getElementById("brand").innerHTML = (logo ? `<img src="${esc(logo)}" alt="">` : "") + `<span>${esc(g.nombre)}</span>`;
   const vis = (DATA.secciones||[]).filter(s => s.visible !== false);
   document.getElementById("links").innerHTML = vis.filter(s=>s.menu).map(s=>`<a href="#${esc(s.id)}">${esc(s.menu)}</a>`).join("");
-  let n = 0;
+  let n = 0, alt = false;
   document.getElementById("main").innerHTML = vis.map(s => {
     const fn = RENDER[s.tipo]; if (!fn) return "";
-    if (s.tipo !== "hero") n++;
-    return `<section class="sec ${s.tipo==="hero"?"hero":""}" id="${esc(s.id)}"><div class="wrap">${fn(s, s.tipo==="hero"?0:n)}</div></section>`;
+    if (s.tipo === "hero") return `<section class="sec hero" id="${esc(s.id)}"><div class="wrap">${fn(s,0)}</div></section>`;
+    n++; alt = !alt;
+    return `<section class="sec ${alt?"":"alt"}" id="${esc(s.id)}"><div class="wrap">${fn(s,n)}</div></section>`;
   }).join("");
   document.getElementById("pie").textContent = [g.pie, g.ciudad, g.fecha].filter(Boolean).join(" · ");
 }
@@ -647,28 +767,19 @@ function render(){
 window.exportarPDF = function(modo){
   let st = document.getElementById("pagesize");
   if (!st) { st = document.createElement("style"); st.id = "pagesize"; document.head.appendChild(st); }
-  st.textContent = modo === "h"
-    ? "@page{size:338.7mm 190.5mm;margin:10mm 14mm}"
-    : "@page{size:A4 portrait;margin:14mm 13mm}";
+  st.textContent = modo === "h" ? "@page{size:338.7mm 190.5mm;margin:11mm 15mm 13mm}" : "@page{size:A4 portrait;margin:15mm 15mm 17mm}";
   document.body.classList.toggle("print-h", modo === "h");
-  const abiertos = [...document.querySelectorAll(".acc details")].map(d => d.open);
-  document.querySelectorAll(".acc details").forEach(d => d.open = true);
-  const imgs = [...document.images].filter(i => !i.complete);
-  Promise.all(imgs.map(i => new Promise(r => { i.onload = i.onerror = r; }))).then(() => {
-    setTimeout(() => {
-      window.print();
-      document.querySelectorAll(".acc details").forEach((d,k) => d.open = abiertos[k]);
-      document.body.classList.remove("print-h");
-    }, 150);
+  const det = [...document.querySelectorAll(".acc details")], antes = det.map(d => d.open);
+  det.forEach(d => d.open = true);
+  const pend = [...document.images].filter(i => !i.complete);
+  Promise.all([document.fonts ? document.fonts.ready : 0, ...pend.map(i => new Promise(r => { i.onload = i.onerror = r; }))]).then(() => {
+    setTimeout(() => { window.print(); det.forEach((d,k) => d.open = antes[k]); document.body.classList.remove("print-h"); }, 200);
   });
 };
 
 /* ============================ FIREBASE ============================ */
 async function initFirebase(){
-  if (!configurado) {
-    try { const l = localStorage.getItem("uro-demo"); if (l) { const o = JSON.parse(l); DATA = o.DATA; IMG = o.IMG || {}; render(); } } catch(e){}
-    return;
-  }
+  if (!configurado) return;
   try {
     const appM  = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
     const fsM   = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
@@ -677,7 +788,7 @@ async function initFirebase(){
     fb = { db: fsM.getFirestore(app), auth: authM.getAuth(app), ...fsM, ...authM };
     const qs = await fb.getDocs(fb.collection(fb.db, COLECCION));
     qs.forEach(d => {
-      if (d.id === "data") DATA = deFirestore(d.data());
+      if (d.id === "data") DATA = migrar(deFirestore(d.data()));
       else if (d.id.startsWith("img_")) IMG[d.id] = d.data().data;
     });
     render();
@@ -689,192 +800,245 @@ async function initFirebase(){
   } catch(e) { console.warn("Firebase no disponible; contenido local.", e); }
 }
 
-/* ============================ LOGIN ============================ */
+/* ============================ ACCESO ============================ */
 window.abrirLogin = function(){
-  if (!configurado) { abrirPanel(); return; }
-  if (usuario) { abrirPanel(); return; }
-  document.getElementById("lerr").textContent = ""; document.getElementById("lerr").style.color = "";
+  if (!configurado || usuario) { abrirPanel(); return; }
+  const e = document.getElementById("lerr"); e.textContent = ""; e.style.color = "";
   document.getElementById("login").classList.add("open");
 };
 window.cerrarLogin = () => document.getElementById("login").classList.remove("open");
 window.ingresar = async function(){
-  const e = document.getElementById("lerr");
-  if (!fb) { e.textContent = "No hay conexión con la base de datos."; return; }
+  const e = document.getElementById("lerr"); e.style.color = "";
+  if (!fb) { e.textContent = "No hay conexión con la base de datos. Recarga la página."; return; }
   try {
     await fb.signInWithEmailAndPassword(fb.auth, document.getElementById("lmail").value.trim(), document.getElementById("lpass").value);
-    document.getElementById("lpass").value = "";
-    cerrarLogin();
+    document.getElementById("lpass").value = ""; cerrarLogin();
   } catch(err) {
-    const c = err && err.code || "";
-    e.textContent =
-      /invalid-credential|wrong-password|user-not-found|invalid-email/.test(c) ? "Correo o contraseña incorrectos. Si no recuerdas la contraseña, usa el enlace de abajo." :
-      /too-many-requests/.test(c) ? "Demasiados intentos. Espera unos minutos o restablece la contraseña." :
-      /network/.test(c) ? "Sin conexión a internet. Revisa tu red e intenta de nuevo." :
-      "No fue posible ingresar (" + c + ").";
+    const c = (err && err.code) || "";
+    e.textContent = /invalid-credential|wrong-password|user-not-found|invalid-email/.test(c) ? "Correo o contraseña incorrectos. Si no recuerdas la contraseña, usa el enlace de abajo."
+      : /too-many-requests/.test(c) ? "Demasiados intentos. Espera unos minutos o restablece la contraseña."
+      : /network/.test(c) ? "Sin conexión a internet. Revisa la red e intenta de nuevo."
+      : "No fue posible ingresar (" + c + ").";
   }
 };
 window.recuperar = async function(){
-  const e = document.getElementById("lerr");
-  const mail = document.getElementById("lmail").value.trim();
-  if (!mail) { e.textContent = "Escribe tu correo arriba y vuelve a pulsar el enlace."; return; }
+  const e = document.getElementById("lerr"), mail = document.getElementById("lmail").value.trim();
+  if (!mail) { e.style.color = ""; e.textContent = "Escribe tu correo arriba. Luego pulsa otra vez el enlace."; return; }
   if (!fb) { e.textContent = "No hay conexión con la base de datos."; return; }
-  try { await fb.sendPasswordResetEmail(fb.auth, mail); e.style.color = "#16a34a"; e.textContent = "Te enviamos un correo para crear una contraseña nueva (revisa también Spam)."; }
-  catch(err) { e.style.color = ""; e.textContent = "No se pudo enviar el correo (" + (err.code || err) + ")."; }
+  try { await fb.sendPasswordResetEmail(fb.auth, mail); e.style.color = "#16a34a"; e.textContent = "Enviamos un correo para crear una contraseña nueva. Revisa también la carpeta de spam."; }
+  catch(err) { e.style.color = ""; e.textContent = "No fue posible enviar el correo (" + (err.code || err) + ")."; }
 };
 window.salir = () => { if (fb) fb.signOut(fb.auth); };
 
 /* ============================ PANEL ============================ */
 window.abrirPanel = function(){
-  draft = clonar(DATA);
-  if (!draft.general) draft.general = clonar(DATOS_INICIALES.general);
-  sel = "general";
-  document.getElementById("demo").style.display = configurado ? "none" : "block";
+  draft = migrar(clonar(DATA)); sel = "general";
   document.getElementById("msg").textContent = "";
   document.getElementById("panelbg").classList.add("open");
   pintarLista(); pintarEditor();
 };
-window.cerrarPanel = function(){ document.getElementById("panelbg").classList.remove("open"); draft = null; };
+window.cerrarPanel = function(){ document.getElementById("panelbg").classList.remove("open"); draft = null; if (DATA) aplicarPaleta(paleta()); };
 
 function pintarLista(){
-  const L = document.getElementById("plist");
   const opts = Object.entries(TIPOS).map(([k,t]) => `<option value="${k}">${t.nombre}</option>`).join("");
-  L.innerHTML = `<div class="srow ${sel==="general"?"sel":""}" onclick="elegir('general')"><div class="nm">Datos generales<span class="tp">Nombre, logo, colores, pie</span></div></div>
-    <div class="sep">Secciones (orden de la página)</div>
-    ${draft.secciones.map((s,i)=>`<div class="srow ${sel===s.id?"sel":""} ${s.visible===false?"off":""}" onclick="elegir('${s.id}')">
+  document.getElementById("plist").innerHTML =
+    `<div class="srow ${sel==="general"?"sel":""}" onclick="elegir('general')"><span class="grip">⚙</span><div class="nm">Ajustes<span class="tp">Nombre, logo, colores, pie de página</span></div></div>
+    <div class="sep">Secciones · arrastra para ordenar</div>
+    ${draft.secciones.map((s,i)=>`<div class="srow ${sel===s.id?"sel":""} ${s.visible===false?"off":""}" draggable="true"
+        ondragstart="arrIni(event,${i})" ondragover="arrSobre(event,this)" ondragleave="this.classList.remove('drag-over')" ondrop="arrSoltar(event,${i})" onclick="elegir('${s.id}')">
+      <span class="grip" title="Arrastrar">⋮⋮</span>
       <div class="nm">${esc(s.titulo||"(sin título)")}<span class="tp">${esc((TIPOS[s.tipo]||{}).nombre||s.tipo)}${s.visible===false?" · oculta":""}</span></div>
       <button class="ib" title="Subir" onclick="event.stopPropagation();mover(${i},-1)">↑</button>
       <button class="ib" title="Bajar" onclick="event.stopPropagation();mover(${i},1)">↓</button>
-      <button class="ib" title="Mostrar / ocultar" onclick="event.stopPropagation();alternar(${i})">${s.visible===false?"○":"●"}</button>
+      <button class="ib" title="Duplicar" onclick="event.stopPropagation();duplicar(${i})">⧉</button>
+      <button class="ib" title="${s.visible===false?"Mostrar":"Ocultar"}" onclick="event.stopPropagation();alternar(${i})">${s.visible===false?"○":"●"}</button>
       <button class="ib del" title="Eliminar" onclick="event.stopPropagation();borrarSec(${i})">✕</button>
     </div>`).join("")}
-    <div class="addsec"><select id="nuevotipo">${opts}</select><button class="chip-btn" onclick="agregarSec()">+ Añadir</button></div>`;
+    <div class="addsec"><select id="nuevotipo">${opts}</select><button class="ib" style="padding:0 10px" onclick="agregarSec()">+ Añadir sección</button></div>`;
 }
 window.elegir = id => { sel = id; pintarLista(); pintarEditor(); };
-window.mover = function(i, d){
-  const j = i + d; if (j < 0 || j >= draft.secciones.length) return;
-  const a = draft.secciones; [a[i], a[j]] = [a[j], a[i]]; pintarLista();
+window.mover = function(i, d){ const j = i + d, a = draft.secciones; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; pintarLista(); };
+let arrDesde = -1;
+window.arrIni = (e, i) => { arrDesde = i; e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", String(i)); } catch(_){} };
+window.arrSobre = (e, el) => { e.preventDefault(); el.classList.add("drag-over"); };
+window.arrSoltar = function(e, hasta){
+  e.preventDefault(); if (arrDesde < 0 || arrDesde === hasta) { pintarLista(); return; }
+  const a = draft.secciones, [m] = a.splice(arrDesde, 1); a.splice(hasta, 0, m); arrDesde = -1; pintarLista();
 };
+window.duplicar = function(i){ const c = clonar(draft.secciones[i]); c.id = nuevoId(); c.titulo = (c.titulo||"") + " (copia)"; draft.secciones.splice(i+1, 0, c); sel = c.id; pintarLista(); pintarEditor(); };
 window.alternar = i => { const s = draft.secciones[i]; s.visible = s.visible === false; pintarLista(); };
 window.borrarSec = function(i){
-  if (!confirm(`¿Eliminar la sección "${draft.secciones[i].titulo || "sin título"}"? Puedes cancelar sin guardar para recuperarla.`)) return;
-  const id = draft.secciones[i].id; draft.secciones.splice(i, 1);
-  if (sel === id) sel = "general"; pintarLista(); pintarEditor();
+  if (!confirm(`¿Eliminar la sección "${draft.secciones[i].titulo || "sin título"}"?\nPara recuperarla, pulsa Cancelar antes de guardar.`)) return;
+  const id = draft.secciones[i].id; draft.secciones.splice(i, 1); if (sel === id) sel = "general"; pintarLista(); pintarEditor();
 };
 window.agregarSec = function(){
   const t = document.getElementById("nuevotipo").value;
   const s = Object.assign({ id: nuevoId(), tipo: t, visible: true, menu: "" }, TIPOS[t].nuevo());
-  draft.secciones.push(s); sel = s.id; pintarLista(); pintarEditor();
-  document.getElementById("pedit").scrollTop = 0;
+  draft.secciones.push(s); sel = s.id; pintarLista(); pintarEditor(); document.getElementById("pedit").scrollTop = 0;
+};
+window.cargarBase = function(){
+  if (!confirm("¿Reemplazar todas las secciones por el contenido base?\nLos ajustes y el logo no cambian. Nada se publica hasta que pulses Guardar.")) return;
+  draft.secciones = clonar(DATOS_INICIALES.secciones); sel = "general"; pintarLista(); pintarEditor();
+  document.getElementById("msg").className = "msg ok"; document.getElementById("msg").textContent = "Contenido base cargado. Revisa y pulsa Guardar y publicar.";
 };
 
-/* ----- controles de campo ----- */
-function cText(path, label, val, hint){ return `<div class="fld"><label>${label}</label><input value="${esc(val)}" oninput="upd('${path}',this.value)">${hint?`<div class="hint">${hint}</div>`:""}</div>`; }
-function cArea(path, label, val, rows){ return `<div class="fld"><label>${label}</label><textarea rows="${rows||3}" oninput="upd('${path}',this.value)">${esc(val)}</textarea></div>`; }
-function cLines(path, label, arr){ return `<div class="fld"><label>${label}</label><textarea rows="3" oninput="updLines('${path}',this.value)">${esc((arr||[]).join("\n"))}</textarea></div>`; }
-function cLinks(path, label, arr){ return `<div class="fld"><label>${label}</label><textarea rows="2" oninput="updLinks('${path}',this.value)">${esc((arr||[]).map(l=>l.texto+" | "+l.url).join("\n"))}</textarea><div class="hint">Ej.: LinkedIn | https://linkedin.com/in/...</div></div>`; }
-function cImg(path, label, val, forma){
-  const s = rf(val);
-  const pista = forma === "f-circle" ? "Se recorta en cuadrado y se muestra en círculo." : forma === "f-16x10" ? "Se recorta automáticamente a formato horizontal 16:10." : "Se conserva completa (ideal para logos PNG transparentes).";
-  return `<div class="fld"><label>${label}</label><div class="imgctl">
-    <div class="pv frame ${forma}" ${forma==="f-free"?'style="aspect-ratio:16/10;background:#f1f5f9"':""}>${s?`<img src="${esc(s)}">`:""}</div>
-    <label class="up">Subir imagen<input type="file" accept="image/*" style="display:none" onchange="subirImg(this,'${path}','${forma}')"></label>
-    ${val?`<button class="ib del" style="width:auto;padding:0 10px" onclick="upd('${path}','');pintarEditor()">Quitar</button>`:""}
+/* ----- controles ----- */
+function cText(p, l, v, h){ return `<div class="fld"><label>${l}</label><input value="${esc(v)}" oninput="upd('${p}',this.value)">${h?`<div class="hint">${h}</div>`:""}</div>`; }
+function cArea(p, l, v){ return `<div class="fld"><label>${l}</label><textarea rows="3" oninput="upd('${p}',this.value)">${esc(v)}</textarea></div>`; }
+function cLines(p, l, a){ return `<div class="fld"><label>${l}</label><textarea rows="3" oninput="updLines('${p}',this.value)">${esc((a||[]).join("\n"))}</textarea></div>`; }
+function cLinks(p, l, a){ return `<div class="fld"><label>${l}</label><textarea rows="2" oninput="updLinks('${p}',this.value)">${esc((a||[]).map(x=>x.texto+" | "+x.url).join("\n"))}</textarea><div class="hint">Ejemplo: LinkedIn | https://linkedin.com/in/...</div></div>`; }
+function cImg(p, l, v, forma){
+  const s = rf(v);
+  const pista = forma==="f-circle" ? "Al subirla, ajustas el encuadre. Se muestra en círculo." : forma==="f-16x10" ? "Al subirla, ajustas el encuadre. Formato horizontal 16:10." : "Se conserva completa. Ideal para logos PNG transparentes.";
+  return `<div class="fld"><label>${l}</label><div class="imgctl">
+    <div class="pv frame ${forma}">${s?`<img src="${esc(s)}">`:""}</div>
+    <label class="up">Subir<input type="file" accept="image/*" style="display:none" onchange="subirImg(this,'${p}','${forma}')"></label>
+    <button class="up" onclick="abrirGal('${p}','${forma}')">Galería</button>
+    ${s && forma!=="f-free" ? `<button class="up" onclick="reencuadrar('${p}','${forma}')">Reencuadrar</button>` : ""}
+    ${v ? `<button class="up" style="color:#dc2626" onclick="upd('${p}','');pintarEditor()">Quitar</button>` : ""}
   </div><div class="hint">${pista}</div></div>`;
 }
 function cTabla(base, s){
-  return `<div class="fld"><label>Columnas (una por línea)</label><textarea rows="3" oninput="updLines('${base}.columnas',this.value);">${esc((s.columnas||[]).join("\n"))}</textarea></div>
-    <div class="fld"><label>Filas (una fila por línea; celdas separadas por | )</label><textarea rows="7" oninput="updFilas('${base}.filas',this.value)">${esc((s.filas||[]).map(f=>f.join(" | ")).join("\n"))}</textarea><div class="hint">Ej.: Seguridad | Complicaciones mayores... | Monitoreo mensual</div></div>`;
+  return `<div class="fld"><label>Columnas (una por línea)</label><textarea rows="3" oninput="updLines('${base}.columnas',this.value)">${esc((s.columnas||[]).join("\n"))}</textarea></div>
+    <div class="fld"><label>Filas (una fila por línea; separa las celdas con | )</label><textarea rows="7" oninput="updFilas('${base}.filas',this.value)">${esc((s.filas||[]).map(f=>f.join(" | ")).join("\n"))}</textarea><div class="hint">Ejemplo: Seguridad | Complicaciones mayores | Monitoreo mensual</div></div>`;
 }
 function campo(base, obj, c){
-  const [k, tipo, label, extra] = c;
-  const path = base + "." + k, val = getPath(obj, k);
-  if (tipo === "text") return cText(path, label, val);
-  if (tipo === "area") return cArea(path, label, val);
-  if (tipo === "lines") return cLines(path, label, val);
-  if (tipo === "links") return cLinks(path, label, val);
-  if (tipo === "img") return cImg(path, label, val, extra);
+  const [k, tipo, label, extra] = c, p = base + "." + k, v = getPath(obj, k);
+  if (tipo === "text") return cText(p, label, v);
+  if (tipo === "area") return cArea(p, label, v);
+  if (tipo === "lines") return cLines(p, label, v);
+  if (tipo === "links") return cLinks(p, label, v);
+  if (tipo === "img") return cImg(p, label, v, extra);
   if (tipo === "tabla") return cTabla(base, obj);
   if (tipo === "items") {
-    const arr = val || [];
+    const arr = v || [];
     return `<div class="sep">${label}</div>` + arr.map((it, i) => `<div class="item">
-      <div class="item-h"><strong>${esc(it.titulo || it.nombre || it.texto || it.valor || it.label || ("Elemento " + (i+1)))}</strong>
-        <span><button class="ib" title="Subir" onclick="moverItem('${path}',${i},-1)">↑</button>
-        <button class="ib" title="Bajar" onclick="moverItem('${path}',${i},1)">↓</button>
-        <button class="ib del" title="Eliminar" onclick="borrarItem('${path}',${i})">✕</button></span></div>
-      ${extra.map(sc => campo(path + "." + i, it, sc)).join("")}
-    </div>`).join("") + `<button class="addit" onclick="agregarItem('${path}')">+ Añadir ${label.toLowerCase()}</button>`;
+      <div class="item-h"><strong>${esc(it.titulo || it.nombre || it.categoria || it.valor || it.label || it.texto || ("Elemento " + (i+1)))}</strong>
+        <span><button class="ib" title="Subir" onclick="moverItem('${p}',${i},-1)">↑</button>
+        <button class="ib" title="Bajar" onclick="moverItem('${p}',${i},1)">↓</button>
+        <button class="ib del" title="Eliminar" onclick="borrarItem('${p}',${i})">✕</button></span></div>
+      ${extra.map(sc => campo(p + "." + i, it, sc)).join("")}</div>`).join("")
+      + `<button class="addit" onclick="agregarItem('${p}')">+ Añadir</button>`;
   }
   return "";
 }
 function pintarEditor(){
   const E = document.getElementById("pedit");
   if (sel === "general") {
-    const g = draft.general;
-    E.innerHTML = `<h3 style="color:var(--pri);margin-bottom:14px">Datos generales</h3>
-      <div class="grid2">${cText("general.nombre","Nombre",g.nombre)}${cText("general.descriptor","Descriptor (título del navegador)",g.descriptor)}</div>
+    const g = draft.general, p = g.paleta;
+    E.innerHTML = `<h3 style="color:var(--pri);font-weight:600;margin-bottom:14px">Ajustes</h3>
+      <div class="grid2">${cText("general.nombre","Nombre",g.nombre)}${cText("general.descriptor","Descriptor (título de la pestaña)",g.descriptor)}</div>
       ${cImg("general.logo","Logo (barra superior)",g.logo,"f-free")}
-      <div class="grid2">
-        <div class="fld"><label>Color principal</label><input type="color" value="${esc(g.colorPrimario)}" oninput="upd('general.colorPrimario',this.value)"></div>
-        <div class="fld"><label>Color de acento</label><input type="color" value="${esc(g.colorAcento)}" oninput="upd('general.colorAcento',this.value)"></div>
+      <div class="sep">Paleta de colores</div>
+      <div class="presets">${Object.entries(PALETAS).map(([n,c])=>`<button class="preset" onclick="usarPaleta('${n}')"><span class="sw"><i style="background:${c.pri}"></i><i style="background:${c.acc}"></i><i style="background:${c.tint}"></i></span>${n}</button>`).join("")}</div>
+      <div class="grid4">
+        <div class="fld"><label>Principal (títulos, botones)</label><input type="color" value="${esc(p.pri)}" oninput="color('pri',this.value)"></div>
+        <div class="fld"><label>Acento (detalles)</label><input type="color" value="${esc(p.acc)}" oninput="color('acc',this.value)"></div>
+        <div class="fld"><label>Fondo alterno</label><input type="color" value="${esc(p.tint)}" oninput="color('tint',this.value)"></div>
+        <div class="fld"><label>Texto</label><input type="color" value="${esc(p.ink)}" oninput="color('ink',this.value)"></div>
       </div>
-      <div class="grid2">${cText("general.ciudad","Ciudad",g.ciudad)}${cText("general.fecha","Fecha de edición (pie y PDF)",g.fecha)}</div>
+      <div class="hint" style="margin-bottom:10px">La página muestra los colores al instante. Se publican al guardar.</div>
+      <div class="sep">Pie de página</div>
+      <div class="grid2">${cText("general.ciudad","Ciudad",g.ciudad)}${cText("general.fecha","Fecha de edición",g.fecha)}</div>
       ${cText("general.pie","Texto del pie de página",g.pie)}`;
     return;
   }
   const i = draft.secciones.findIndex(s => s.id === sel);
   if (i < 0) { sel = "general"; return pintarEditor(); }
-  const s = draft.secciones[i], T = TIPOS[s.tipo];
-  const base = "secciones." + i;
-  E.innerHTML = `<h3 style="color:var(--pri);margin-bottom:4px">${esc(T.nombre)}</h3>
-    <div class="hint" style="font-size:.75rem;color:var(--faint);margin-bottom:14px">Cambia el orden, oculta o elimina la sección desde la lista de la izquierda.</div>
-    ${cText(base + ".menu", "Nombre en el menú superior", s.menu, "Déjalo vacío para que no aparezca en el menú.")}
+  const s = draft.secciones[i], T = TIPOS[s.tipo], base = "secciones." + i;
+  E.innerHTML = `<h3 style="color:var(--pri);font-weight:600;margin-bottom:4px">${esc(T.nombre)}</h3>
+    <div class="hint" style="margin-bottom:14px">Ordena, duplica, oculta o elimina la sección desde la lista de la izquierda.</div>
+    ${cText(base + ".menu", "Nombre en el menú superior", s.menu, "Déjalo vacío si la sección no va en el menú.")}
     ${T.campos.map(c => campo(base, s, c)).join("")}`;
 }
-
-/* ----- actualización del borrador ----- */
-window.upd = (p, v) => { setPath(draft, p, v); if (p.startsWith("general.color")) { document.documentElement.style.setProperty(p.endsWith("Primario")?"--pri":"--acc", v); } };
+window.usarPaleta = n => { draft.general.paleta = clonar(PALETAS[n]); aplicarPaleta(draft.general.paleta); pintarEditor(); };
+window.color = (k, v) => { draft.general.paleta[k] = v; aplicarPaleta(draft.general.paleta); };
+window.upd = (p, v) => setPath(draft, p, v);
 window.updLines = (p, v) => setPath(draft, p, v.split("\n").map(x=>x.trim()).filter(Boolean));
 window.updLinks = (p, v) => setPath(draft, p, v.split("\n").map(x=>x.trim()).filter(Boolean).map(x=>{ const [t,...r]=x.split("|"); return { texto:(t||"").trim(), url:r.join("|").trim() }; }).filter(l=>l.texto&&l.url));
 window.updFilas = (p, v) => setPath(draft, p, v.split("\n").map(x=>x.trim()).filter(Boolean).map(x=>x.split("|").map(c=>c.trim())));
-window.moverItem = function(p, i, d){ const a = getPath(draft, p); const j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; pintarEditor(); };
+window.moverItem = function(p, i, d){ const a = getPath(draft, p), j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; pintarEditor(); };
 window.borrarItem = function(p, i){ getPath(draft, p).splice(i, 1); pintarEditor(); };
 window.agregarItem = function(p){
-  const sec = draft.secciones.find(s => s.id === sel); const T = TIPOS[sec.tipo];
-  const key = p.split(".").pop(); const def = T.campos.find(c => c[0] === key);
+  const T = TIPOS[draft.secciones.find(s => s.id === sel).tipo], key = p.split(".").pop(), def = T.campos.find(c => c[0] === key);
   const nuevo = {}; (def[3]||[]).forEach(([k,t]) => nuevo[k] = (t==="lines"||t==="links") ? [] : "");
   if (!getPath(draft, p)) setPath(draft, p, []);
   getPath(draft, p).push(nuevo); pintarEditor();
 };
 
-/* ----- imágenes: se recortan al marco asignado antes de guardar ----- */
+/* ----- recorte: el usuario encuadra la imagen dentro de su marco ----- */
+const CR = { img:null, path:"", forma:"", z:1, x:0, y:0, DW:0, DH:0, base:1, drag:null };
+function leerArchivo(f, cb){ const r = new FileReader(); r.onload = e => { const im = new Image(); im.onload = () => cb(im); im.src = e.target.result; }; r.readAsDataURL(f); }
 window.subirImg = function(input, path, forma){
-  const f = input.files && input.files[0]; if (!f) return;
-  const rd = new FileReader();
-  rd.onload = e => {
-    const im = new Image();
-    im.onload = () => {
-      let sw = im.width, sh = im.height, sx = 0, sy = 0, W, H, png = false;
-      if (forma === "f-circle" || forma === "f-16x10") {
-        const r = forma === "f-circle" ? 1 : 16/10;
-        if (sw / sh > r) { const nw = sh * r; sx = (sw - nw) / 2; sw = nw; } else { const nh = sw / r; sy = (sh - nh) / 2; sh = nh; }
-        W = forma === "f-circle" ? 500 : 960; H = Math.round(W / r);
-      } else {
-        const k = Math.min(1, 1000 / Math.max(sw, sh)); W = Math.round(sw * k); H = Math.round(sh * k);
-        png = /png|svg|webp/i.test(f.type);
-      }
-      const c = document.createElement("canvas"); c.width = W; c.height = H;
-      const x = c.getContext("2d");
-      if (!png) { x.fillStyle = "#fff"; x.fillRect(0, 0, W, H); }
-      x.imageSmoothingQuality = "high";
-      x.drawImage(im, sx, sy, sw, sh, 0, 0, W, H);
-      let data;
-      if (png) { data = c.toDataURL("image/png"); if (data.length > 700000) { x.globalCompositeOperation="destination-over"; x.fillStyle="#fff"; x.fillRect(0,0,W,H); data = c.toDataURL("image/jpeg", .85); } }
-      else { let q = .85; data = c.toDataURL("image/jpeg", q); while (data.length > 450000 && q > .45) { q -= .1; data = c.toDataURL("image/jpeg", q); } }
-      setPath(draft, path, data); pintarEditor(); if (path.startsWith("general")) pintarLista();
-    };
-    im.src = e.target.result;
-  };
-  rd.readAsDataURL(f);
+  const f = input.files && input.files[0]; if (!f) return; input.value = "";
+  leerArchivo(f, im => {
+    if (forma === "f-free") { guardarLibre(im, path, /png|svg|webp/i.test(f.type)); return; }
+    abrirCrop(im, path, forma);
+  });
+};
+window.reencuadrar = function(path, forma){ const s = rf(getPath(draft, path)); if (!s) return; const im = new Image(); im.onload = () => abrirCrop(im, path, forma); im.src = s; };
+function abrirCrop(im, path, forma){
+  const r = forma === "f-circle" ? 1 : 16/10;
+  CR.img = im; CR.path = path; CR.forma = forma;
+  CR.DW = Math.min(480, window.innerWidth - 90); CR.DH = Math.round(CR.DW / r);
+  CR.base = Math.max(CR.DW / im.width, CR.DH / im.height); CR.z = 1;
+  CR.x = (CR.DW - im.width * CR.base) / 2; CR.y = (CR.DH - im.height * CR.base) / 2;
+  const cv = document.getElementById("cropcv"); cv.width = CR.DW; cv.height = CR.DH;
+  const box = document.getElementById("cropbox"); box.style.width = CR.DW + "px"; box.style.height = CR.DH + "px";
+  document.getElementById("cropmask").style.display = forma === "f-circle" ? "block" : "none";
+  document.getElementById("cropzoom").value = 1;
+  document.getElementById("cropm").classList.add("open"); dibujarCrop();
+}
+function limitar(){ const s = CR.base * CR.z, w = CR.img.width * s, h = CR.img.height * s;
+  CR.x = Math.min(0, Math.max(CR.DW - w, CR.x)); CR.y = Math.min(0, Math.max(CR.DH - h, CR.y)); }
+function dibujarCrop(){ limitar(); const cv = document.getElementById("cropcv"), x = cv.getContext("2d"), s = CR.base * CR.z;
+  x.fillStyle = "#fff"; x.fillRect(0,0,CR.DW,CR.DH); x.imageSmoothingQuality = "high"; x.drawImage(CR.img, CR.x, CR.y, CR.img.width * s, CR.img.height * s); }
+window.cropZoom = function(v){ const old = CR.z; CR.z = +v; const cx = CR.DW/2, cy = CR.DH/2;
+  CR.x = cx - (cx - CR.x) * (CR.z / old); CR.y = cy - (cy - CR.y) * (CR.z / old); dibujarCrop(); };
+(function(){
+  const box = document.getElementById("cropbox");
+  box.addEventListener("pointerdown", e => { CR.drag = { x: e.clientX - CR.x, y: e.clientY - CR.y }; box.setPointerCapture(e.pointerId); box.style.cursor = "grabbing"; });
+  box.addEventListener("pointermove", e => { if (!CR.drag) return; CR.x = e.clientX - CR.drag.x; CR.y = e.clientY - CR.drag.y; dibujarCrop(); });
+  box.addEventListener("pointerup", () => { CR.drag = null; box.style.cursor = "grab"; });
+  box.addEventListener("wheel", e => { e.preventDefault(); const z = Math.min(4, Math.max(1, CR.z * (e.deltaY < 0 ? 1.06 : 0.94))); document.getElementById("cropzoom").value = z; cropZoom(z); }, { passive: false });
+})();
+window.cerrarCrop = () => document.getElementById("cropm").classList.remove("open");
+window.aplicarCrop = function(){
+  const W = CR.forma === "f-circle" ? 600 : 1200, H = Math.round(W * CR.DH / CR.DW), k = W / CR.DW, s = CR.base * CR.z * k;
+  const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  x.fillStyle = "#fff"; x.fillRect(0,0,W,H); x.imageSmoothingQuality = "high"; x.drawImage(CR.img, CR.x * k, CR.y * k, CR.img.width * s, CR.img.height * s);
+  let q = .86, d = c.toDataURL("image/jpeg", q); while (d.length > 450000 && q > .45) { q -= .08; d = c.toDataURL("image/jpeg", q); }
+  setPath(draft, CR.path, d); cerrarCrop(); pintarEditor();
+};
+function guardarLibre(im, path, png){
+  const k = Math.min(1, 1000 / Math.max(im.width, im.height)), W = Math.round(im.width * k), H = Math.round(im.height * k);
+  const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d"); x.imageSmoothingQuality = "high";
+  if (!png) { x.fillStyle = "#fff"; x.fillRect(0,0,W,H); }
+  x.drawImage(im, 0, 0, W, H);
+  let d = png ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", .86);
+  if (d.length > 700000) { x.globalCompositeOperation = "destination-over"; x.fillStyle = "#fff"; x.fillRect(0,0,W,H); d = c.toDataURL("image/jpeg", .85); }
+  setPath(draft, path, d); pintarEditor();
+}
+
+/* ----- galería: imágenes ya guardadas en la base de datos ----- */
+let GAL = { path:"", forma:"" };
+window.abrirGal = function(path, forma){
+  GAL = { path, forma };
+  const ids = Object.keys(IMG);
+  document.getElementById("galgrid").innerHTML = ids.length ? ids.map(id => `<figure onclick="usarGal('${id}')"><img src="${esc(IMG[id])}"><figcaption><span>${id.slice(4,10)}</span><button class="ib del" title="Borrar definitivamente" onclick="event.stopPropagation();borrarGal('${id}')">🗑</button></figcaption></figure>`).join("")
+    : `<p class="hint">Todavía no hay imágenes guardadas.</p>`;
+  document.getElementById("galm").classList.add("open");
+};
+window.cerrarGal = () => document.getElementById("galm").classList.remove("open");
+window.usarGal = function(id){
+  cerrarGal();
+  if (GAL.forma === "f-free") { setPath(draft, GAL.path, "img:" + id); pintarEditor(); return; }
+  const im = new Image(); im.onload = () => abrirCrop(im, GAL.path, GAL.forma); im.src = IMG[id];
+};
+window.borrarGal = async function(id){
+  if (!confirm("¿Borrar esta imagen de forma definitiva? Si una sección la usa, quedará vacía.")) return;
+  try { if (configurado && fb && usuario) await fb.deleteDoc(fb.doc(fb.db, COLECCION, id)); delete IMG[id]; abrirGal(GAL.path, GAL.forma); }
+  catch(e) { alert("No fue posible borrar: " + (e.code || e)); }
 };
 
 /* ----- guardar ----- */
@@ -883,49 +1047,34 @@ function recorrer(o, fn){
   else if (o && typeof o === "object") Object.keys(o).forEach(k => { const v = o[k]; if (typeof v === "string") o[k] = fn(v); else if (v && typeof v === "object") recorrer(v, fn); });
 }
 window.guardar = async function(){
-  const m = document.getElementById("msg");
-  m.className = "msg"; m.textContent = "Guardando…";
-  const limpio = clonar(draft);
-  const nuevas = {};
-  recorrer(limpio, v => {
-    if (v.startsWith("data:image")) { const id = "img_" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); nuevas[id] = v; return "img:" + id; }
-    return v;
-  });
-  const usadas = new Set(); recorrer(clonar(limpio), v => { if (v.startsWith("img:")) usadas.add(v.slice(4)); return v; });
+  const m = document.getElementById("msg"); m.className = "msg"; m.textContent = "Guardando…";
+  const limpio = clonar(draft), nuevas = {};
+  recorrer(limpio, v => { if (v.startsWith("data:image")) { const id = "img_" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); nuevas[id] = v; return "img:" + id; } return v; });
   try {
     if (configurado) {
-      if (!fb || !usuario) throw new Error("sesión no iniciada");
+      if (!fb || !usuario) throw new Error("la sesión no está iniciada");
       await Promise.all(Object.entries(nuevas).map(([id, d]) => fb.setDoc(fb.doc(fb.db, COLECCION, id), { data: d })));
       await fb.setDoc(fb.doc(fb.db, COLECCION, "data"), aFirestore(clonar(limpio)));
-      Object.keys(IMG).forEach(id => { if (!usadas.has(id)) { fb.deleteDoc(fb.doc(fb.db, COLECCION, id)).catch(()=>{}); } });
     }
-    Object.assign(IMG, nuevas);
-    Object.keys(IMG).forEach(id => { if (!usadas.has(id)) delete IMG[id]; });
-    DATA = limpio;
-    if (!configurado) { try { localStorage.setItem("uro-demo", JSON.stringify({ DATA, IMG })); } catch(e){} }
-    render();
-    m.className = "msg ok"; m.textContent = configurado ? "Publicado — los cambios ya están en línea." : "Guardado en este navegador (modo demostración).";
+    Object.assign(IMG, nuevas); DATA = limpio; render();
+    m.className = "msg ok"; m.textContent = "Publicado. Los cambios ya están en línea.";
     setTimeout(cerrarPanel, 1100);
-  } catch(e) { m.className = "msg bad"; m.textContent = "Error al guardar: " + (e.message || e); }
+  } catch(e) { m.className = "msg bad"; m.textContent = "Error al guardar: " + (e.code || e.message || e); }
 };
 
-/* ----- respaldo JSON ----- */
+/* ----- respaldo ----- */
 window.exportarJSON = function(){
-  const completo = clonar(draft || DATA);
-  recorrer(completo, v => v.startsWith("img:") ? (IMG[v.slice(4)] || "") : v);
-  const b = new Blob([JSON.stringify(completo, null, 1)], { type: "application/json" });
-  const a = document.createElement("a"); a.href = URL.createObjectURL(b);
+  const c = clonar(draft || DATA); recorrer(c, v => v.startsWith("img:") ? (IMG[v.slice(4)] || "") : v);
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(c, null, 1)], { type: "application/json" }));
   a.download = "urobienestar-respaldo-" + new Date().toISOString().slice(0,10) + ".json"; a.click();
 };
 window.importarJSON = function(input){
   const f = input.files && input.files[0]; if (!f) return;
-  const rd = new FileReader();
-  rd.onload = e => {
-    try { const o = JSON.parse(e.target.result); if (!o.secciones) throw 0; draft = o; sel = "general"; pintarLista(); pintarEditor();
-      document.getElementById("msg").className = "msg ok"; document.getElementById("msg").textContent = "Respaldo cargado. Revisa y pulsa Guardar y publicar."; }
-    catch(_) { alert("El archivo no es un respaldo válido."); }
-  };
-  rd.readAsText(f);
+  const r = new FileReader();
+  r.onload = e => { try { const o = JSON.parse(e.target.result); if (!o.secciones) throw 0; draft = migrar(o); sel = "general"; pintarLista(); pintarEditor();
+      const m = document.getElementById("msg"); m.className = "msg ok"; m.textContent = "Respaldo cargado. Revisa y pulsa Guardar y publicar."; }
+    catch(_) { alert("El archivo no es un respaldo válido."); } };
+  r.readAsText(f);
 };
 
 /* ============================ ARRANQUE ============================ */
