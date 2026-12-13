@@ -443,6 +443,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--soft);font-si
     <div class="fld"><label>Contraseña</label><input type="password" id="lpass" autocomplete="current-password" onkeydown="if(event.key==='Enter')ingresar()"></div>
     <div class="err" id="lerr"></div>
     <button class="btn btn-pri" style="width:100%" onclick="ingresar()">Ingresar</button>
+    <p style="text-align:center;margin-top:12px"><a href="#" onclick="event.preventDefault();recuperar()" style="font-size:.82rem">¿Olvidaste tu contraseña?</a></p>
   </div>
 </div>
 
@@ -689,7 +690,7 @@ async function initFirebase(){
 window.abrirLogin = function(){
   if (!configurado) { abrirPanel(); return; }
   if (usuario) { abrirPanel(); return; }
-  document.getElementById("lerr").textContent = "";
+  document.getElementById("lerr").textContent = ""; document.getElementById("lerr").style.color = "";
   document.getElementById("login").classList.add("open");
 };
 window.cerrarLogin = () => document.getElementById("login").classList.remove("open");
@@ -700,7 +701,22 @@ window.ingresar = async function(){
     await fb.signInWithEmailAndPassword(fb.auth, document.getElementById("lmail").value.trim(), document.getElementById("lpass").value);
     document.getElementById("lpass").value = "";
     cerrarLogin();
-  } catch(_) { e.textContent = "Correo o contraseña incorrectos."; }
+  } catch(err) {
+    const c = err && err.code || "";
+    e.textContent =
+      /invalid-credential|wrong-password|user-not-found|invalid-email/.test(c) ? "Correo o contraseña incorrectos. Si no recuerdas la contraseña, usa el enlace de abajo." :
+      /too-many-requests/.test(c) ? "Demasiados intentos. Espera unos minutos o restablece la contraseña." :
+      /network/.test(c) ? "Sin conexión a internet. Revisa tu red e intenta de nuevo." :
+      "No fue posible ingresar (" + c + ").";
+  }
+};
+window.recuperar = async function(){
+  const e = document.getElementById("lerr");
+  const mail = document.getElementById("lmail").value.trim();
+  if (!mail) { e.textContent = "Escribe tu correo arriba y vuelve a pulsar el enlace."; return; }
+  if (!fb) { e.textContent = "No hay conexión con la base de datos."; return; }
+  try { await fb.sendPasswordResetEmail(fb.auth, mail); e.style.color = "#16a34a"; e.textContent = "Te enviamos un correo para crear una contraseña nueva (revisa también Spam)."; }
+  catch(err) { e.style.color = ""; e.textContent = "No se pudo enviar el correo (" + (err.code || err) + ")."; }
 };
 window.salir = () => { if (fb) fb.signOut(fb.auth); };
 
