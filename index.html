@@ -48,7 +48,7 @@ const DATOS_INICIALES = {
     ciudad: "Barranquilla, Colombia",
     fecha: "Diciembre 2026",
     pie: "Urobienestar · Urología de alta complejidad",
-    migraciones: { reconocimientos: true }
+    migraciones: { reconocimientos: true, tecnologia: true }
   },
   secciones: [
     {
@@ -91,7 +91,8 @@ const DATOS_INICIALES = {
         { imagen: "", categoria: "Resolutividad quirúrgica", titulo: "Cuatro procedimientos de alta complejidad", texto: "Hacemos cirugía reconstructiva de uretra, nefrolitotomía percutánea guiada por ecografía, laparoscopia avanzada y enucleación anatómica de la próstata.", detalleTitulo: "Resultado para la institución", detalle: "Retiene los casos de alta complejidad. Reduce reintervenciones y estancia hospitalaria. Optimiza el uso del quirófano." },
         { imagen: "", categoria: "Pertinencia y control", titulo: "Indicaciones según guías", texto: "Alineamos cada indicación con las guías EAU, AUA y SCU. Una auditoría interna de calidad verifica el cumplimiento.", detalleTitulo: "Resultado para la institución", detalle: "Controla el gasto en salud. Previene el sobretratamiento. Da respaldo técnico en casos de alto costo." },
         { imagen: "", categoria: "Seguridad medible", titulo: "Registro sistemático de desenlaces", texto: "Registramos las complicaciones con la escala Clavien-Dindo. Medimos los desenlaces reportados por el paciente (PROMs). Una junta de morbimortalidad analiza y documenta cada evento.", detalleTitulo: "Resultado para la institución", detalle: "Da trazabilidad para habilitación, auditorías médicas y certificaciones." },
-        { imagen: "", categoria: "Posicionamiento y empatía", titulo: "Investigación propia y decisiones compartidas", texto: "Producimos investigación con el Colombian Urology Research Group (CURG). Tomamos las decisiones con el paciente. Hacemos seguimiento postoperatorio estructurado.", detalleTitulo: "Resultado para la institución", detalle: "Posiciona a la institución en lo académico. Aumenta la satisfacción del paciente. Disminuye el riesgo de quejas y litigios." }
+        { imagen: "", categoria: "Posicionamiento y empatía", titulo: "Investigación propia y decisiones compartidas", texto: "Producimos investigación con el Colombian Urology Research Group (CURG). Tomamos las decisiones con el paciente. Hacemos seguimiento postoperatorio estructurado.", detalleTitulo: "Resultado para la institución", detalle: "Posiciona a la institución en lo académico. Aumenta la satisfacción del paciente. Disminuye el riesgo de quejas y litigios." },
+        { imagen: "", categoria: "Tecnología propia", titulo: "Equipamiento especializado listo para operar", texto: "Aportamos cinco equipos propios: láser de tulio, dos láseres de holmio, ecógrafo portátil y nefroscopio para mini PCNL. Los equipos llegan listos para operar.", detalleTitulo: "Resultado para la institución", detalle: "Reduce los requerimientos de inversión inicial (CAPEX) de la clínica." }
       ]
     },
     {
@@ -135,6 +136,21 @@ const DATOS_INICIALES = {
         { imagen: "", titulo: "Diagnóstico avanzado e imágenes", subtitulo: "José Daniel Daza Pupo, MD (líder)", texto: "Hacemos ultrasonografía urológica especializada y biopsias dirigidas. Estos estudios apoyan decisiones clínicas precisas." },
         { imagen: "", titulo: "Urología general", subtitulo: "Equipo transversal Urobienestar", texto: "Hacemos cistoscopia diagnóstica estandarizada. Tratamos infecciones urinarias recurrentes. Atendemos interconsultas hospitalarias y urgencias urológicas." }
       ]
+    },
+    {
+      id: "tecnologia", tipo: "tecnologia", visible: true, menu: "", continua: "si",
+      etiqueta: "Divisiones · Plataforma tecnológica",
+      titulo: "Plataforma tecnológica propia de alta complejidad",
+      parrafo: "Urobienestar opera con equipamiento especializado propio. Este equipamiento optimiza los tiempos de quirófano, aumenta la seguridad del paciente y acelera la recuperación postoperatoria.",
+      col1: "Recurso tecnológico", col2: "Aplicación clínica principal", col3: "Beneficio para el paciente y la institución",
+      items: [
+        { imagen: "", recurso: "Láser de tulio (Thulium)", aplicacion: "Enucleación anatómica de la próstata (ThuLEP). Fragmentación y pulverización de cálculos grandes y complejos.", beneficio: "Hemostasia superior y mínima lesión térmica. Menos sangrado. Más eficiencia en cálculos complejos. Alta hospitalaria temprana." },
+        { imagen: "", recurso: "Láser de holmio de alta potencia", aplicacion: "Enucleación anatómica de la próstata (HoLEP). Litotricia endoscópica de alto rendimiento (dusting y fragmentación rápida) en litiasis renal compleja.", beneficio: "Sirve para próstatas de gran volumen y cálculos de alta densidad. Optimiza los tiempos quirúrgicos." },
+        { imagen: "", recurso: "Láser de holmio de baja potencia", aplicacion: "Litotricia endoscópica selectiva en el tracto urinario superior e inferior. Procedimientos endourológicos de precisión.", beneficio: "Control fino de la energía en cálculos ureterales y vesicales. Alta seguridad para los tejidos circundantes." },
+        { imagen: "", recurso: "Ecógrafo portátil de alta resolución", aplicacion: "Nefrolitotomía percutánea (NLPC) guiada por ecografía. Biopsias dirigidas. Valoración diagnóstica en sede.", beneficio: "Reduce la exposición a radiación ionizante del paciente y del equipo quirúrgico. Permite un acceso renal de alta precisión." },
+        { imagen: "", recurso: "Nefroscopio para mini y ultra-mini PCNL", aplicacion: "Abordaje percutáneo miniaturizado de la litiasis renal compleja.", beneficio: "Menor trauma del parénquima renal. Menor riesgo de sangrado y de dolor postoperatorio. Recuperación más rápida." }
+      ],
+      nota: "La clínica recibe esta tecnología lista para operar. Así reduce su inversión inicial (CAPEX)."
     },
     {
       id: "calidad", tipo: "acordeon", visible: true, menu: "Calidad",
@@ -380,6 +396,20 @@ h2{font-size:clamp(1.65rem,2.9vw,2.3rem);font-weight:600;letter-spacing:-.015em;
 .acc details[open] summary::after{content:"–"}
 .acc details p{margin:10px 0 0 74px;color:var(--soft);font-size:.93rem;max-width:68ch}
 
+/* ---------- PLATAFORMA TECNOLÓGICA ---------- */
+.tech{margin-top:40px}
+.thead,.trow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:36px}
+.thead{padding-bottom:12px;border-bottom:2px solid var(--pri)}
+.thead span{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.trow{padding:26px 0;border-bottom:1px solid var(--line);align-items:start;break-inside:avoid}
+.tname .frame{margin-bottom:12px;max-width:220px}
+.tnum{display:block;font-size:.78rem;font-weight:600;color:var(--acc);margin-bottom:4px}
+.tname h3{font-size:1.02rem;font-weight:600;color:var(--pri);line-height:1.35}
+.tcol p{font-size:.92rem;color:var(--soft)}
+.tben{border-left:2px solid var(--acc);padding-left:16px}
+.tben p{color:var(--ink)}
+.tnota{margin-top:28px;font-weight:500;color:var(--pri);font-size:1rem;padding-left:16px;border-left:3px solid var(--acc);max-width:70ch}
+
 /* ---------- RECONOCIMIENTOS ---------- */
 .sec.cont{border-top:none;padding-top:8px}
 .sec.cont .sh .num{display:none}
@@ -438,6 +468,10 @@ footer{background:var(--pri);color:rgba(255,255,255,.78);padding:40px 0;font-siz
   .row,.row.img{grid-template-columns:1fr;gap:10px}
   .vrow{grid-template-columns:1fr;gap:14px;padding:30px 0}
   .awards{grid-template-columns:1fr;gap:32px}
+  .thead{display:none}
+  .trow{grid-template-columns:1fr;gap:10px;padding:22px 0}
+  .tcol::before{content:attr(data-label);display:block;font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+  .tben{border-left:none;padding-left:0}
   .lider{grid-template-columns:1fr;gap:18px;margin-top:44px}
   .vnum{font-size:2rem}
   .hero.hero-foto{min-height:auto;padding:120px 0 48px}
@@ -562,6 +596,12 @@ footer{background:var(--pri);color:rgba(255,255,255,.78);padding:40px 0;font-siz
   .hero-wide{margin-top:8mm}.hero-wide .frame{box-shadow:none;max-height:95mm}
   .vrows{margin-top:5mm}
   .sec.cont{padding-top:2mm}
+  .tech{margin-top:4mm}
+  .thead{display:grid}.thead,.trow{grid-template-columns:1fr 1.3fr 1.3fr;gap:6mm}
+  .trow{padding:3mm 0}.tcol::before{display:none}
+  .tben{border-left:2px solid var(--acc);padding-left:3mm}
+  .tname .frame{max-width:35mm}
+  .tnota{margin-top:4mm;font-size:10pt}
   .subt{margin-top:6mm;font-size:8pt}
   .awards{grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:6mm;margin-top:3mm}
   .award{padding-top:3mm}.award .anum{font-size:16pt}
@@ -757,6 +797,21 @@ function migrar(o){
     }
     mig.reconocimientos = true;
   }
+  // Plataforma tecnológica (al cierre de Divisiones) y mención CAPEX en Valor: una sola vez.
+  if (!mig.tecnologia) {
+    o.secciones = o.secciones || [];
+    if (!o.secciones.some(s => s.tipo === "tecnologia")) {
+      const base = DATOS_INICIALES.secciones.find(s => s.tipo === "tecnologia");
+      let i = o.secciones.findIndex(s => s.id === "divisiones");
+      if (i < 0) i = o.secciones.findIndex(s => s.tipo === "lista");
+      o.secciones.splice(i < 0 ? o.secciones.length : i + 1, 0, clonar(base));
+    }
+    const val = o.secciones.find(s => s.id === "valor");
+    if (val && Array.isArray(val.items) && !val.items.some(it => /tecnolog/i.test(it.categoria || ""))) {
+      val.items.push(clonar(DATOS_INICIALES.secciones.find(s => s.id === "valor").items.find(it => it.categoria === "Tecnología propia")));
+    }
+    mig.tecnologia = true;
+  }
   return o;
 }
 
@@ -800,6 +855,13 @@ const TIPOS = {
   tabla: { nombre: "Tabla",
     campos: [["etiqueta","text","Etiqueta"],["titulo","text","Título"],["parrafo","area","Párrafo"],["tabla","tabla","Tabla"]],
     nuevo: () => ({ etiqueta:"Nueva sección", titulo:"Título", parrafo:"", columnas:["Columna 1","Columna 2"], filas:[["",""]] }) },
+  tecnologia: { nombre: "Plataforma tecnológica",
+    campos: [["continua","select","Presentación",[["si","Unida a la sección anterior (sin número propio)"],["no","Sección independiente con número"]]],
+      ["etiqueta","text","Etiqueta"],["titulo","text","Título"],["parrafo","area","Párrafo introductorio"],
+      ["col1","text","Encabezado columna 1"],["col2","text","Encabezado columna 2"],["col3","text","Encabezado columna 3"],
+      ["items","items","Recursos",[["imagen","img","Foto del equipo (opcional)","f-16x10"],["recurso","text","Recurso tecnológico"],["aplicacion","area","Aplicación clínica"],["beneficio","area","Beneficio"]]],
+      ["nota","area","Nota final destacada"]],
+    nuevo: () => ({ continua:"no", etiqueta:"Tecnología", titulo:"Plataforma tecnológica", parrafo:"", col1:"Recurso", col2:"Aplicación", col3:"Beneficio", items:[], nota:"" }) },
   reconocimientos: { nombre: "Reconocimientos y liderazgo",
     campos: [["continua","select","Presentación",[["si","Unida a la sección anterior (sin número propio)"],["no","Sección independiente con número"]]],
       ["etiqueta","text","Etiqueta"],["titulo","text","Título"],["parrafo","area","Párrafo introductorio"],
@@ -906,6 +968,19 @@ const RENDER = {
     return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.parrafo?`<p class="lead">${tx(s.parrafo)}</p>`:""}
       <div class="tbl-wrap"><table class="tbl"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead>
       <tbody>${(s.filas||[]).map(f=>`<tr>${cols.map((c,k)=>`<td data-label="${esc(c)}">${tx(f[k]||"")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  },
+  tecnologia(s,n){
+    const it = s.items || [];
+    return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo||"")}</h2>${s.parrafo?`<p class="lead">${tx(s.parrafo)}</p>`:""}
+      <div class="tech">
+        <div class="thead"><span>${esc(s.col1||"")}</span><span>${esc(s.col2||"")}</span><span>${esc(s.col3||"")}</span></div>
+        ${it.map((r,k)=>`<div class="trow">
+          <div class="tname">${frame(r.imagen,"f-16x10","")}<span class="tnum">${String(k+1).padStart(2,"0")}</span><h3>${tx(r.recurso)}</h3></div>
+          <div class="tcol" data-label="${esc(s.col2||"")}"><p>${tx(r.aplicacion)}</p></div>
+          <div class="tcol tben" data-label="${esc(s.col3||"")}"><p>${tx(r.beneficio)}</p></div>
+        </div>`).join("")}
+      </div>
+      ${s.nota?`<p class="tnota">${tx(s.nota)}</p>`:""}`;
   },
   reconocimientos(s,n){
     const pr = s.premios || [], li = s.liderazgo || [], r = s.repo || {};
