@@ -47,7 +47,8 @@ const DATOS_INICIALES = {
     paleta: { pri: "#0f2d52", acc: "#0e7c86", tint: "#f3f6f9", ink: "#1b2533" },
     ciudad: "Barranquilla, Colombia",
     fecha: "Diciembre 2026",
-    pie: "Urobienestar · Urología de alta complejidad"
+    pie: "Urobienestar · Urología de alta complejidad",
+    migraciones: { reconocimientos: true }
   },
   secciones: [
     {
@@ -165,6 +166,25 @@ const DATOS_INICIALES = {
       ],
       imagen: "",
       boton: { texto: "Ir al portal del CURG", url: "https://curgresearch.org" }
+    },
+    {
+      id: "reconocimientos", tipo: "reconocimientos", visible: true, menu: "", continua: "si",
+      etiqueta: "CURG · Distinciones y liderazgo",
+      titulo: "Reconocimientos científicos y liderazgo académico",
+      parrafo: "El grupo publica su investigación a través del Colombian Urology Research Group (CURG). En 2026 el CURG recibió tres premios en el congreso nacional de urología. Los miembros del equipo son conferencistas en eventos nacionales e internacionales. También forman parte del board de Guías de Práctica Clínica. Así, cada decisión institucional tiene criterio actualizado y respaldo normativo.",
+      premiosTitulo: "Distinciones recientes — LXI Congreso Colombiano de Urología (agosto 2026 · Cartagena, Colombia)",
+      premios: [
+        { puesto: "Premio Fundadores", titulo: "Mejor trabajo de investigación del congreso", evento: "LXI Congreso Colombiano de Urología · agosto 2026 · Cartagena, Colombia", texto: "Revisión sistemática y metaanálisis en red en nefrolitotomía percutánea (NLPC)." },
+        { puesto: "Primer puesto", titulo: "Investigación en urología reconstructiva y trasplante renal", evento: "LXI Congreso Colombiano de Urología · agosto 2026 · Cartagena, Colombia", texto: "Resultados clínicos y predictores de fracaso de la uretroplastia (LSE-AUS)." },
+        { puesto: "Tercer puesto", titulo: "Investigación en litiasis y endourología", evento: "LXI Congreso Colombiano de Urología · agosto 2026 · Cartagena, Colombia", texto: "Estudio analítico frecuentista y bayesiano del dolor postoperatorio en NLPC." }
+      ],
+      liderazgoTitulo: "Liderazgo académico y repositorio de publicaciones",
+      liderazgo: [
+        "Somos conferencistas en congresos, simposios y cursos de entrenamiento nacionales e internacionales.",
+        "Somos miembros del board de Guías de Práctica Clínica. Contribuimos a la estandarización nacional basada en la evidencia."
+      ],
+      repoTexto: "Repositorio vivo de publicaciones: consulte los artículos publicados, los protocolos activos y la trazabilidad de los proyectos en",
+      repo: { texto: "curgresearch.org", url: "https://curgresearch.org" }
     },
     {
       id: "indicadores", tipo: "tabla", visible: true, menu: "Indicadores",
@@ -360,6 +380,25 @@ h2{font-size:clamp(1.65rem,2.9vw,2.3rem);font-weight:600;letter-spacing:-.015em;
 .acc details[open] summary::after{content:"–"}
 .acc details p{margin:10px 0 0 74px;color:var(--soft);font-size:.93rem;max-width:68ch}
 
+/* ---------- RECONOCIMIENTOS ---------- */
+.sec.cont{border-top:none;padding-top:8px}
+.sec.cont .sh .num{display:none}
+.subt{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:52px 0 0;max-width:none;line-height:1.5}
+.awards{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:40px 36px;margin-top:24px}
+.award{border-top:2px solid var(--acc);padding-top:20px;break-inside:avoid;display:flex;flex-direction:column;gap:8px}
+.award .anum{font-size:2.2rem;font-weight:300;line-height:1;color:var(--acc)}
+.award .rank{font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--pri);margin-top:6px}
+.award h3{font-size:1.04rem;font-weight:600;color:var(--pri);line-height:1.35}
+.award p{font-size:.92rem;color:var(--soft)}
+.award .ev{margin-top:auto;padding-top:8px;font-size:.76rem;color:var(--faint)}
+.lider{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:48px;margin-top:64px;padding-top:36px;border-top:1px solid var(--line)}
+.lider h3{font-size:1.15rem;font-weight:600;color:var(--pri);line-height:1.35;text-wrap:balance}
+.lider ul{list-style:none;border-top:1px solid var(--line)}
+.lider li{padding:16px 0 16px 26px;border-bottom:1px solid var(--line);position:relative;color:var(--soft);font-size:.95rem;break-inside:avoid}
+.lider li::before{content:"";position:absolute;left:4px;top:26px;width:10px;height:2px;background:var(--acc)}
+.lider li.repo{color:var(--ink)}
+.lider li.repo a{font-weight:600;color:var(--pri);border-bottom:1.5px solid var(--acc)}
+
 /* ---------- MÉTRICAS ---------- */
 .met-img{margin-top:40px;max-width:360px}
 
@@ -398,6 +437,8 @@ footer{background:var(--pri);color:rgba(255,255,255,.78);padding:40px 0;font-siz
   .pts{grid-template-columns:1fr}
   .row,.row.img{grid-template-columns:1fr;gap:10px}
   .vrow{grid-template-columns:1fr;gap:14px;padding:30px 0}
+  .awards{grid-template-columns:1fr;gap:32px}
+  .lider{grid-template-columns:1fr;gap:18px;margin-top:44px}
   .vnum{font-size:2rem}
   .hero.hero-foto{min-height:auto;padding:120px 0 48px}
   .row.img .frame{max-width:320px}
@@ -520,6 +561,13 @@ footer{background:var(--pri);color:rgba(255,255,255,.78);padding:40px 0;font-siz
   .hero.hero-foto{background:linear-gradient(90deg,rgba(8,15,30,.8) 0%,rgba(8,15,30,.45) 45%,rgba(8,15,30,0) 75%),linear-gradient(180deg,rgba(8,15,30,0) 40%,rgba(8,15,30,.7) 100%),var(--foto) center/cover no-repeat!important;justify-content:flex-end}
   .hero-wide{margin-top:8mm}.hero-wide .frame{box-shadow:none;max-height:95mm}
   .vrows{margin-top:5mm}
+  .sec.cont{padding-top:2mm}
+  .subt{margin-top:6mm;font-size:8pt}
+  .awards{grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:6mm;margin-top:3mm}
+  .award{padding-top:3mm}.award .anum{font-size:16pt}
+  .lider{grid-template-columns:1fr 1.5fr;gap:8mm;margin-top:7mm;padding-top:5mm}
+  .lider li{padding:2.5mm 0 2.5mm 6mm}.lider li::before{top:4.6mm}
+  .lider li.repo a{border:none!important;text-decoration:underline;color:var(--pri)}
   .vrow{grid-template-columns:14mm minmax(0,1.25fr) minmax(0,1fr);gap:6mm;padding:5mm 0}
   .vnum{font-size:20pt}
   .vmain h3{font-size:11.5pt}
@@ -694,7 +742,23 @@ function aplicarPaleta(p){ const r = document.documentElement.style; r.setProper
 function aFirestore(o){ (o.secciones||[]).forEach(s => { if (Array.isArray(s.filas)) s.filas = s.filas.map(f => Array.isArray(f) ? { c: f } : f); }); return o; }
 function deFirestore(o){ (o.secciones||[]).forEach(s => { if (Array.isArray(s.filas)) s.filas = s.filas.map(f => (f && Array.isArray(f.c)) ? f.c : (Array.isArray(f) ? f : [])); }); return o; }
 // Datos antiguos (colorPrimario/colorAcento) → paleta
-function migrar(o){ const g = o.general || (o.general = {}); if (!g.paleta) g.paleta = Object.assign({}, PALETAS["Azul clínico"], g.colorPrimario ? { pri: g.colorPrimario } : {}, g.colorAcento ? { acc: g.colorAcento } : {}); return o; }
+function migrar(o){
+  const g = o.general || (o.general = {});
+  if (!g.paleta) g.paleta = Object.assign({}, PALETAS["Azul clínico"], g.colorPrimario ? { pri: g.colorPrimario } : {}, g.colorAcento ? { acc: g.colorAcento } : {});
+  // Bloque de reconocimientos: se añade una sola vez, debajo de la sección del CURG.
+  const mig = g.migraciones || (g.migraciones = {});
+  if (!mig.reconocimientos) {
+    o.secciones = o.secciones || [];
+    if (!o.secciones.some(s => s.tipo === "reconocimientos")) {
+      const base = DATOS_INICIALES.secciones.find(s => s.tipo === "reconocimientos");
+      let i = o.secciones.findIndex(s => s.id === "academia");
+      if (i < 0) i = o.secciones.findIndex(s => s.tipo === "metricas");
+      o.secciones.splice(i < 0 ? o.secciones.length : i + 1, 0, clonar(base));
+    }
+    mig.reconocimientos = true;
+  }
+  return o;
+}
 
 /* ============================ TIPOS DE SECCIÓN ============================ */
 const TIPOS = {
@@ -736,6 +800,15 @@ const TIPOS = {
   tabla: { nombre: "Tabla",
     campos: [["etiqueta","text","Etiqueta"],["titulo","text","Título"],["parrafo","area","Párrafo"],["tabla","tabla","Tabla"]],
     nuevo: () => ({ etiqueta:"Nueva sección", titulo:"Título", parrafo:"", columnas:["Columna 1","Columna 2"], filas:[["",""]] }) },
+  reconocimientos: { nombre: "Reconocimientos y liderazgo",
+    campos: [["continua","select","Presentación",[["si","Unida a la sección anterior (sin número propio)"],["no","Sección independiente con número"]]],
+      ["etiqueta","text","Etiqueta"],["titulo","text","Título"],["parrafo","area","Párrafo introductorio"],
+      ["premiosTitulo","text","Título de las distinciones"],
+      ["premios","items","Premios y distinciones",[["puesto","text","Puesto o premio (ej.: Primer puesto)"],["titulo","text","Categoría o título"],["texto","area","Trabajo premiado"],["evento","text","Evento · fecha · ciudad"]]],
+      ["liderazgoTitulo","text","Título del bloque de liderazgo"],
+      ["liderazgo","lines","Puntos de liderazgo (uno por línea)"],
+      ["repoTexto","area","Texto del repositorio"],["repo.texto","text","Texto del enlace"],["repo.url","text","Dirección del enlace"]],
+    nuevo: () => ({ continua:"no", etiqueta:"Reconocimientos", titulo:"Reconocimientos", parrafo:"", premiosTitulo:"", premios:[], liderazgoTitulo:"", liderazgo:[], repoTexto:"", repo:{texto:"",url:""} }) },
   contacto: { nombre: "Contacto",
     campos: [["etiqueta","text","Etiqueta"],["titulo","text","Título"],["parrafo","area","Párrafo"],
       ["datos","items","Datos de contacto",[["label","text","Etiqueta"],["valor","text","Valor"],["url","text","Enlace (opcional)"]]],
@@ -834,6 +907,24 @@ const RENDER = {
       <div class="tbl-wrap"><table class="tbl"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead>
       <tbody>${(s.filas||[]).map(f=>`<tr>${cols.map((c,k)=>`<td data-label="${esc(c)}">${tx(f[k]||"")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   },
+  reconocimientos(s,n){
+    const pr = s.premios || [], li = s.liderazgo || [], r = s.repo || {};
+    return `${cab(n,s.etiqueta)}${s.titulo && s.titulo !== s.etiqueta ? `<h2>${esc(s.titulo)}</h2>` : `<h2>${esc(s.titulo||"")}</h2>`}
+      ${s.parrafo?`<p class="lead">${tx(s.parrafo)}</p>`:""}
+      ${pr.length ? `${s.premiosTitulo?`<h3 class="subt">${tx(s.premiosTitulo)}</h3>`:""}
+        <div class="awards" style="--n:${ncols(pr.length)}">${pr.map((a,k)=>`<div class="award">
+          <div class="anum">${String(k+1).padStart(2,"0")}</div>
+          ${a.puesto?`<div class="rank">${esc(a.puesto)}</div>`:""}
+          ${a.titulo?`<h3>${tx(a.titulo)}</h3>`:""}
+          ${a.texto?`<p>${tx(a.texto)}</p>`:""}
+          ${a.evento?`<div class="ev">${tx(a.evento)}</div>`:""}
+        </div>`).join("")}</div>` : ""}
+      ${(li.length || s.repoTexto || r.texto) ? `<div class="lider">
+        <h3>${tx(s.liderazgoTitulo || "")}</h3>
+        <ul>${li.map(x=>`<li>${tx(x)}</li>`).join("")}
+          ${(s.repoTexto || r.texto) ? `<li class="repo">${tx(s.repoTexto||"")} ${r.url?`<a href="${esc(r.url)}"${ext(r.url)}>${esc(r.texto||r.url)}</a>`:esc(r.texto||"")}.</li>` : ""}</ul>
+      </div>` : ""}`;
+  },
   contacto(s,n){
     return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.parrafo?`<p class="lead">${tx(s.parrafo)}</p>`:""}
       <div class="dl">${(s.datos||[]).map(d=>`<div><small>${esc(d.label)}</small><div>${d.url?`<a href="${esc(d.url)}"${ext(d.url)}>${nb(d.valor)}</a>`:nb(d.valor)}</div></div>`).join("")}</div>
@@ -856,6 +947,7 @@ function render(){
       const img = rf(s.imagen), fondo = img && (s.fotoModo || "fondo") === "fondo";
       return `<section class="sec hero ${fondo?"hero-foto":""}" id="${esc(s.id)}"${fondo?` style="--foto:url('${img}')"`:""}><div class="wrap">${fn(s,0)}</div></section>`;
     }
+    if (s.continua === "si" && n > 0) return `<section class="sec cont ${alt?"":"alt"}" id="${esc(s.id)}"><div class="wrap">${fn(s,0)}</div></section>`;
     n++; alt = !alt;
     return `<section class="sec ${alt?"":"alt"}" id="${esc(s.id)}"><div class="wrap">${fn(s,n)}</div></section>`;
   }).join("");
