@@ -507,6 +507,43 @@ footer{background:var(--pri);color:rgba(255,255,255,.78);padding:40px 0;font-siz
 /* ===================== ADMINISTRACIÓN ===================== */
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:120;align-items:center;justify-content:center;padding:16px}
 .modal-bg.open{display:flex}
+.clk{cursor:pointer;transition:transform .15s ease}
+.member.clk:hover{transform:translateY(-3px)}
+.member.clk:hover h3,.row.clk:hover h3{color:var(--acc)}
+.clk:focus-visible{outline:2px solid var(--acc);outline-offset:6px;border-radius:6px}
+.vermas{font-size:.76rem;font-weight:600;color:var(--acc);margin-top:10px;letter-spacing:.02em}
+.modal.ficha{max-width:780px;max-height:90vh;overflow:auto;padding:44px 48px 40px;position:relative;border-radius:14px}
+.fclose{position:sticky;top:0;float:right;margin:-24px -24px 0 0;width:38px;height:38px;border-radius:50%;border:0;background:var(--tint);color:var(--pri);font-size:1rem;cursor:pointer;z-index:2}
+.fhead{display:flex;gap:24px;align-items:center;margin-bottom:22px}
+.fhead .f-circle,.fhead .initials{width:112px;height:112px;flex:0 0 112px;margin:0}
+.fhead.div .frame{width:180px;flex:0 0 180px}
+.fhead h3{font-size:1.35rem;font-weight:600;color:var(--pri);line-height:1.25}
+.ftit{font-size:.92rem;color:var(--ink);margin-top:6px}
+.fcargo{font-size:.8rem;font-weight:600;color:var(--acc);margin-top:6px;text-transform:uppercase;letter-spacing:.06em}
+.fres{font-size:1rem;color:var(--ink);line-height:1.65;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.ficha p{color:var(--soft);line-height:1.6;margin-bottom:10px}
+.fsec{padding-top:18px}
+.fsec h4{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.fsec h5{font-size:.88rem;font-weight:600;color:var(--pri);margin:12px 0 6px}
+.fsec ul{list-style:none;padding:0;margin:0}
+.fsec li{position:relative;padding:5px 0 5px 18px;font-size:.92rem;color:var(--ink);line-height:1.5}
+.fsec li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:2px;background:var(--acc)}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fchips button,.flinks a{font:inherit;font-size:.82rem;color:var(--pri);background:var(--tint);border:0;border-radius:99px;padding:7px 14px;cursor:pointer;text-decoration:none}
+.flinks{display:flex;gap:10px;flex-wrap:wrap}
+.fresps{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.fresp{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;background:none;border:0;padding:6px 0;cursor:default}
+button.fresp{cursor:pointer}button.fresp:hover b{color:var(--acc)}
+.fresp .av{width:46px;height:46px;flex:0 0 46px}
+.fresp b{display:block;font-size:.88rem;font-weight:600;color:var(--pri)}
+.fresp small{display:block;font-size:.76rem;color:var(--soft)}
+@media(max-width:700px){
+  .modal-bg#ficha{padding:0}
+  .modal.ficha{max-width:none;max-height:none;height:100%;border-radius:0;padding:28px 22px 40px}
+  .fclose{margin:-10px -6px 0 0}
+  .fhead{flex-direction:column;align-items:flex-start;gap:14px}
+  .fhead.div .frame{width:100%;flex:none}
+}
 .modal{background:#fff;border-radius:12px;padding:30px;width:100%;max-width:420px}
 .modal h3{font-size:1.1rem;font-weight:600;margin-bottom:16px;color:var(--pri)}
 .fld{margin-bottom:12px}
@@ -686,6 +723,12 @@ footer{background:var(--pri);color:rgba(255,255,255,.78);padding:40px 0;font-siz
 </footer>
 
 <!-- ACCESO -->
+<div class="modal-bg" id="ficha" onclick="if(event.target===this)cerrarFicha()">
+  <div class="modal ficha" role="dialog" aria-modal="true">
+    <button class="fclose" onclick="cerrarFicha()" aria-label="Cerrar">✕</button>
+    <div id="fichac"></div>
+  </div>
+</div>
 <div class="modal-bg" id="login" onclick="if(event.target===this)cerrarLogin()">
   <div class="modal">
     <h3>Acceso administrador</h3>
@@ -757,6 +800,9 @@ footer{background:var(--pri);color:rgba(255,255,255,.78);padding:40px 0;font-siz
 <script>
 /* ============================ ESTADO ============================ */
 const clonar = o => JSON.parse(JSON.stringify(o));
+const norm = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+// Perfiles (currículo resumido). Se cargan una vez en el miembro cuyo apellido coincide.
+const PERFILES_CV = {"colmenares": {"titular": "Urólogo · Cirugía láser de próstata, endourología y uro-oncología", "resumen": "Especialista enfocado en el manejo quirúrgico de alta complejidad de la patología prostática benigna mediante enucleación anatómica con láser, cirugía endourológica de litiasis y urología oncológica, con participación activa en junta multidisciplinaria.", "formacion": ["Médico: Universidad del Rosario.", "Especialista en Urología: Fundación Universitaria de Ciencias de la Salud (FUCS).", "Maestría en Urología Oncológica: TECH Universidad Tecnológica (Madrid).", "Observership en Urología: Jackson Memorial Hospital (Miami).", "Diplomado en Docencia Universitaria: FUCS."], "experiencia": ["150 enucleaciones prostáticas con láser registradas de forma prospectiva.", "Manejo quirúrgico de próstatas de gran volumen de hasta 285 cc (promedio de 151 cc), con una mediana de 1 día de sonda vesical.", "Cirugía programada y de urgencia en patología urológica benigna y oncológica; integrante de la junta multidisciplinaria de uro-oncología."], "intereses": ["Enucleación prostática con láser (HoLEP, ThuLEP, ThuFLEP).", "Litiasis urinaria y endourología.", "Urología oncológica (próstata, riñón, vejiga y testículo)."], "academia": ["1.er lugar, categoría Fundadores: LXI Congreso Colombiano de Urología (2026).", "2.º lugar, Mejores Trabajos: Congreso Nacional de Urología (2023, radio-223).", "Publicación científica en Neurourology and Urodynamics (2026).", "Conferencista en Fronteras en Cáncer de Vejiga (2026) y moderador en HoLEP LIVE (Cali, 2026).", "Miembro activo de la Sociedad Colombiana de Urología (SCU), American Urological Association (AUA) y European Association of Urology (EAU)."]}, "wadskier": {"titular": "Urólogo · Cirugía mínimamente invasiva, laparoscópica, láser y salud sexual masculina", "resumen": "Médico urólogo con más de 15 años de experiencia, radicado en Barranquilla. Pertenece a la tercera generación familiar dedicada a la especialidad. Su práctica integra cirugía mínimamente invasiva, laparoscopia avanzada, cirugía láser, uro-oncología y salud sexual masculina.", "formacion": ["Médico Cirujano: Universidad de Carabobo (Valencia, Venezuela).", "Cirugía General: Hospital Central de Valencia (2 años).", "Especialista en Urología: Fundación Universitaria de Ciencias de la Salud (FUCS) – Hospital de San José (Bogotá).", "Máster en Uro-Oncología.", "Urología laparoscópica avanzada (incluye formación en el Hospital Central de la Policía, Bogotá).", "Cirugía láser de próstata y endourología: Hospital Vall d'Hebron (Barcelona, España).", "Cirugía robótica y endourología: UT Southwestern (Dallas, Texas).", "Estética genital masculina y faloplastia: Perito Urology (Miami, Florida)."], "experiencia": ["Más de 8.000 procedimientos quirúrgicos generales, 2.500 cirugías laparoscópicas y 600 nefrolitotomías percutáneas.", "Práctica clínica en Barranquilla: Clínica Portoazul, Clínica del Caribe, Clínica Iberoamérica y Urocentro.", "Exdirector del Programa de Endourología en el Hospital de San José y excoordinador académico del posgrado de Urología en la FUCS (Bogotá)."], "intereses": ["Cirugía urológica mínimamente invasiva, laparoscópica y robótica.", "Cirugía láser de próstata y endourología avanzada.", "Uro-oncología.", "Salud sexual masculina y estética genital."], "academia": []}, "iregui": {"titular": "Urólogo · Urología reconstructiva, funcional, neurourología e investigación clínica", "resumen": "Especialista en urología reconstructiva, funcional y neurourología, y magíster en epidemiología clínica, radicado en Barranquilla. Combina una amplia casuística en cirugía reconstructiva uretral y control avanzado de la continencia con el liderazgo editorial, la docencia universitaria y el desarrollo de soluciones de inteligencia artificial aplicada a la salud.", "formacion": ["Médico y Cirujano: Pontificia Universidad Javeriana (Bogotá).", "Especialista en Urología: Pontificia Universidad Javeriana (Bogotá).", "Estancia clínica en Urología Oncológica y Laparoscopia Avanzada: Fundación Instituto Valenciano de Oncología – FIVO (Valencia, España).", "Magíster en Epidemiología Clínica (MSc): Universidad Libre (Cali).", "Máster en Inteligencia Artificial: TECH Global University, con formación complementaria en IA y Deep Learning aplicados a la medicina.", "Patología Quirúrgica de la Uretra (CEU Universidad Cardenal Herrera / TECH), Cirugía Reconstructiva y Genitourinaria de Uretra (SCU) y Diplomado en Urolitiasis (Universidad El Bosque)."], "experiencia": ["Más de 750 uretroplastias en patología uretral compleja.", "Más de 500 cirugías anti-incontinencia, incluida cirugía avanzada para el control de la continencia.", "Práctica clínica en Barranquilla: Clínica Portoazul AUNA, Clínica del Caribe, Clínica Iberoamérica y Centro Médico Torre del Mar.", "Líder de la División de Urología Reconstructiva, Funcional y Neurourología, y Director de Investigación Clínica en Urobienestar.", "Exdirector del Departamento de Urología en Clínica Nueva Rafael Uribe Uribe, Clínica DESA y Clínica Nueva (Cali)."], "intereses": ["Cirugía reconstructiva urológica y patología uretral.", "Cirugía avanzada para el control de la continencia.", "Urología funcional, neurourología, vejiga hiperactiva y preservación de la función vesical.", "Patología prostática y enucleación anatómica de próstata.", "Urolitiasis.", "Epidemiología clínica, estadística bayesiana e inteligencia artificial aplicada a la urología."], "academia": ["Editor en Jefe de Urología Colombiana (2025–2027), revista científica oficial de la SCU.", "Fundador y Director del Colombian Urology Research Group (CURG); miembro del comité editorial de iJEPH.", "Profesor de Urología (desde 2015) y de Estadística Bayesiana en Ciencias Biomédicas, Universidad Libre (Seccional Cali).", "Líder metodológico de la Guía de Práctica Clínica de Infecciones Urológicas de la SCU.", "Autor de publicaciones en revistas indexadas como Neurourology and Urodynamics y Urología Colombiana (2026).", "Miembro activo de la SCU, AUA, EAU e International Society of Reconstructive Urology (ISORU)."]}};
 let DATA = clonar(DATOS_INICIALES);
 let IMG = {};
 let fb = null, usuario = null, draft = null, sel = "general";
@@ -797,6 +843,16 @@ function migrar(o){
     }
     mig.reconocimientos = true;
   }
+  // Currículos de los especialistas: una sola vez, sin pisar lo que ya exista.
+  if (!mig.perfiles) {
+    const eq = (o.secciones||[]).find(s => s.tipo === "equipo");
+    (eq ? eq.items||[] : []).forEach(m => {
+      const n = norm(m.nombre);
+      const k = Object.keys(PERFILES_CV).find(a => n.includes(a));
+      if (k && !m.resumen && !(m.formacion||[]).length) Object.assign(m, clonar(PERFILES_CV[k]));
+    });
+    mig.perfiles = true;
+  }
   // Plataforma tecnológica (al cierre de Divisiones) y mención CAPEX en Valor: una sola vez.
   if (!mig.tecnologia) {
     o.secciones = o.secciones || [];
@@ -835,12 +891,17 @@ const TIPOS = {
     nuevo: () => ({ etiqueta:"Nueva sección", titulo:"Título", subtitulo:"", items:[] }) },
   equipo: { nombre: "Equipo (fotos en círculo)",
     campos: [["etiqueta","text","Etiqueta"],["titulo","text","Título"],["subtitulo","area","Texto introductorio"],
-      ["items","items","Personas",[["foto","img","Foto","f-circle"],["nombre","text","Nombre"],["iniciales","text","Iniciales si no hay foto (opcional)"],["cargo","text","Cargo"],["area","area","Área o subespecialidad"],["links","links","Enlaces (Texto | URL, uno por línea)"]]]],
+      ["items","items","Personas",[["foto","img","Foto","f-circle"],["nombre","text","Nombre"],["iniciales","text","Iniciales si no hay foto (opcional)"],["cargo","text","Cargo"],["area","area","Área o subespecialidad"],["links","links","Enlaces (Texto | URL, uno por línea)"],
+      ["titular","text","Ventana de perfil · Título profesional"],["resumen","area","Ventana de perfil · Resumen"],
+      ["formacion","lines","Ventana de perfil · Formación académica (una por línea)"],["experiencia","lines","Ventana de perfil · Experiencia y casuística (una por línea)"],
+      ["intereses","lines","Ventana de perfil · Áreas de interés (una por línea)"],["academia","lines","Ventana de perfil · Actividad académica y membresías (una por línea)"]]]],
     nuevo: () => ({ etiqueta:"Equipo", titulo:"Título", subtitulo:"", items:[] }) },
   lista: { nombre: "Lista de servicios o divisiones",
     campos: [["etiqueta","text","Etiqueta"],["titulo","text","Título"],["subtitulo","area","Texto introductorio"],
       ["fotos","select","Fotos de los responsables",[["si","Mostrar las fotos del equipo junto a cada fila"],["no","No mostrar"]]],
-      ["items","items","Filas",[["imagen","img","Imagen (opcional)","f-16x10"],["titulo","text","Título"],["subtitulo","text","Responsables (escriba los nombres como en la sección Equipo)"],["texto","area","Descripción"]]]],
+      ["items","items","Filas",[["imagen","img","Imagen (opcional)","f-16x10"],["titulo","text","Título"],["subtitulo","text","Responsables (escriba los nombres como en la sección Equipo)"],["texto","area","Descripción"],
+      ["detalle","area","Ventana · Descripción ampliada"],["procedimientos","lines","Ventana · Cirugías y procedimientos (uno por línea; una línea que termina en «:» es un subtítulo)"],
+      ["tecnologia","lines","Ventana · Tecnología que usa la unidad (una por línea)"],["indicaciones","lines","Ventana · Indicaciones o pacientes que atiende (una por línea)"]]]],
     nuevo: () => ({ etiqueta:"Servicios", titulo:"Título", subtitulo:"", items:[] }) },
   acordeon: { nombre: "Desplegables",
     campos: [["etiqueta","text","Etiqueta"],["titulo","text","Título"],["parrafo","area","Párrafo"],
@@ -887,7 +948,6 @@ const cifras = arr => (arr||[]).length ? `<div class="stats">${arr.map(x=>`<div 
 const puntos = arr => (arr||[]).length ? `<div class="pts">${arr.map(i=>`<div class="pt"><h3>${tx(i.titulo)}</h3><p>${tx(i.texto)}</p></div>`).join("")}</div>` : "";
 
 // Personas del equipo (para mostrar sus fotos en otras secciones)
-const norm = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
 function miembros(){ const eq = (DATA.secciones||[]).find(s => s.tipo === "equipo"); return eq ? (eq.items||[]) : []; }
 function personasEn(texto){
   const t = norm(texto);
@@ -898,6 +958,63 @@ const avatar = m => rf(m.foto) ? `<span class="av" title="${esc(m.nombre)}"><img
   : `<span class="av ini" title="${esc(m.nombre)}">${esc(m.iniciales || ini(m.nombre))}</span>`;
 // Columnas sin huérfanos: 4 → 4, 5 → 3, 6 → 3, 7/8 → 4
 const ncols = n => n <= 4 ? Math.max(n,1) : (n % 3 === 0 ? 3 : n % 4 === 0 ? 4 : (n % 3 > n % 4 ? 3 : 4));
+// ---------- Ventanas de perfil y de división ----------
+let FICHAS = [];
+const tienePerfil = m => !!(m.resumen || m.titular || ["formacion","experiencia","intereses","academia"].some(k => (m[k]||[]).length));
+const slug = s => norm(String(s||"").split(",")[0]).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const lista = (t, arr) => (arr||[]).length ? `<div class="fsec"><h4>${t}</h4><ul>${arr.map(x=>`<li>${tx(x)}</li>`).join("")}</ul></div>` : "";
+const listaProc = arr => {
+  if (!(arr||[]).length) return "";
+  let out = "", abierta = false;
+  arr.forEach(x => { if (/:\s*$/.test(x)) { if (abierta) out += "</ul>"; out += `<h5>${tx(x.replace(/:\s*$/,""))}</h5><ul>`; abierta = true; }
+    else { if (!abierta) { out += "<ul>"; abierta = true; } out += `<li>${tx(x)}</li>`; } });
+  return `<div class="fsec"><h4>Cirugías y procedimientos</h4>${out}${abierta?"</ul>":""}</div>`;
+};
+function divisionesDe(m){
+  const n = norm(String(m.nombre||"").split(",")[0]);
+  return FICHAS.map((f,k)=>({f,k})).filter(x => x.f.t==="d" && norm(x.f.i.subtitulo).includes(n));
+}
+function htmlPerfil(m){
+  const foto = rf(m.foto) ? frame(m.foto,"f-circle",m.nombre) : `<div class="initials">${esc(m.iniciales || ini(m.nombre))}</div>`;
+  const divs = divisionesDe(m);
+  return `<div class="fhead">${foto}<div><h3>${esc(m.nombre)}</h3>${m.titular?`<div class="ftit">${tx(m.titular)}</div>`:""}${m.cargo?`<div class="fcargo">${tx(m.cargo)}</div>`:""}</div></div>
+    ${m.resumen?`<p class="fres">${tx(m.resumen)}</p>`:""}
+    ${lista("Formación académica", m.formacion)}${lista("Experiencia y casuística", m.experiencia)}
+    ${lista("Áreas de interés", m.intereses)}${lista("Actividad académica y membresías", m.academia)}
+    ${divs.length?`<div class="fsec"><h4>Divisiones en las que participa</h4><div class="fchips">${divs.map(x=>`<button onclick="abrirFicha(${x.k})">${esc(x.f.i.titulo)}</button>`).join("")}</div></div>`:""}
+    ${(m.links||[]).length?`<div class="fsec flinks">${m.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.texto)} →</a>`).join("")}</div>`:""}`;
+}
+function htmlDivision(i, ps){
+  const resp = ps.map(m => { const k = FICHAS.findIndex(f => f.t==="p" && f.m===m);
+    return `<${k>=0?`button onclick="abrirFicha(${k})"`:"div"} class="fresp">${avatar(m)}<span><b>${esc(m.nombre)}</b>${m.cargo?`<small>${tx(m.cargo)}</small>`:""}</span></${k>=0?"button":"div"}>`; }).join("");
+  const vacio = !i.detalle && !(i.procedimientos||[]).length && !(i.tecnologia||[]).length && !(i.indicaciones||[]).length;
+  return `<div class="fhead div">${rf(i.imagen)?frame(i.imagen,"f-16x10",""):""}<div><div class="eb">División clínica</div><h3>${tx(i.titulo)}</h3></div></div>
+    ${i.texto?`<p class="fres">${tx(i.texto)}</p>`:""}${i.detalle?`<p>${tx(i.detalle)}</p>`:""}
+    ${listaProc(i.procedimientos)}${lista("Indicaciones", i.indicaciones)}${lista("Tecnología", i.tecnologia)}
+    ${resp?`<div class="fsec"><h4>Responsables</h4><div class="fresps">${resp}</div></div>`:(i.subtitulo?`<div class="fsec"><h4>Responsables</h4><p>${tx(i.subtitulo)}</p></div>`:"")}
+    ${vacio && modoAdmin() ? `<p class="hint">Completa los campos «Ventana ·» de esta división en el panel para mostrar sus procedimientos.</p>` : ""}`;
+}
+function modoAdmin(){ const b = document.getElementById("adminbar"); return !!(b && b.classList.contains("open")); }
+window.abrirFicha = function(k, sinHash){
+  const f = FICHAS[k]; if (!f) return;
+  const box = document.getElementById("fichac");
+  box.innerHTML = f.t === "p" ? htmlPerfil(f.m) : htmlDivision(f.i, f.ps);
+  document.getElementById("ficha").classList.add("open"); document.body.style.overflow = "hidden";
+  box.parentElement.scrollTop = 0;
+  if (!sinHash) history.replaceState(null, "", "#" + (f.t === "p" ? "perfil-" + slug(f.m.nombre) : "division-" + slug(f.i.titulo)));
+};
+window.cerrarFicha = function(){
+  document.getElementById("ficha").classList.remove("open"); document.body.style.overflow = "";
+  if (/^#(perfil|division)-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+};
+function fichaDesdeHash(){
+  const m = location.hash.match(/^#(perfil|division)-(.+)$/); if (!m) return;
+  const k = FICHAS.findIndex(f => m[1] === "perfil" ? (f.t==="p" && slug(f.m.nombre)===m[2]) : (f.t==="d" && slug(f.i.titulo)===m[2]));
+  if (k >= 0) abrirFicha(k, true);
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape" && document.getElementById("ficha").classList.contains("open")) cerrarFicha(); });
+window.addEventListener("hashchange", fichaDesdeHash);
+
 const RENDER = {
   hero(s){
     const img = rf(s.imagen), modo = s.fotoModo || "fondo";
@@ -938,19 +1055,22 @@ const RENDER = {
   },
   equipo(s,n){
     return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.subtitulo?`<p class="lead">${tx(s.subtitulo)}</p>`:""}
-      <div class="team">${(s.items||[]).map(m=>`<div class="member">
+      <div class="team">${(s.items||[]).map(m=>{ const k = tienePerfil(m) ? FICHAS.push({t:"p",m})-1 : -1;
+        return `<div class="member${k>=0?" clk":""}"${k>=0?` role="button" tabindex="0" onclick="abrirFicha(${k})" onkeydown="if(event.key==='Enter')abrirFicha(${k})" title="Ver perfil"`:""}>
         ${rf(m.foto) ? frame(m.foto,"f-circle",m.nombre) : `<div class="initials">${esc(m.iniciales || ini(m.nombre))}</div>`}
         <h3>${esc(m.nombre)}</h3>
         ${m.cargo?`<div class="cargo">${tx(m.cargo)}</div>`:""}
         ${m.area?`<div class="area">${tx(m.area)}</div>`:""}
-        ${(m.links||[]).length?`<div class="ml no-print">${m.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.texto)}</a>`).join("")}</div>`:""}
-      </div>`).join("")}</div>`;
+        ${(m.links||[]).length?`<div class="ml no-print">${m.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(l.texto)}</a>`).join("")}</div>`:""}
+        ${k>=0?`<div class="vermas no-print">Ver perfil →</div>`:""}
+      </div>`; }).join("")}</div>`;
   },
   lista(s,n){
     return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.subtitulo?`<p class="lead">${tx(s.subtitulo)}</p>`:""}
       <div class="rows">${(s.items||[]).map(i=>{ const im = rf(i.imagen);
         const ps = s.fotos === "no" ? [] : personasEn(i.subtitulo);
-        return `<div class="row ${im?"img":""}">${im?frame(i.imagen,"f-16x10",""):""}<div class="rhead">${ps.length?`<div class="avs">${ps.map(avatar).join("")}</div>`:""}<div><h3>${tx(i.titulo)}</h3>${i.subtitulo?`<div class="who">${tx(i.subtitulo)}</div>`:""}</div></div><p>${tx(i.texto)}</p></div>`; }).join("")}</div>`;
+        const k = FICHAS.push({t:"d",i,ps})-1;
+        return `<div class="row clk ${im?"img":""}" role="button" tabindex="0" onclick="abrirFicha(${k})" onkeydown="if(event.key==='Enter')abrirFicha(${k})" title="Ver detalle de la división">${im?frame(i.imagen,"f-16x10",""):""}<div class="rhead">${ps.length?`<div class="avs">${ps.map(avatar).join("")}</div>`:""}<div><h3>${tx(i.titulo)}</h3>${i.subtitulo?`<div class="who">${tx(i.subtitulo)}</div>`:""}</div></div><p>${tx(i.texto)}</p><div class="vermas no-print">Ver procedimientos →</div></div>`; }).join("")}</div>`;
   },
   acordeon(s,n){
     return `${cab(n,s.etiqueta)}<h2>${esc(s.titulo)}</h2>${s.parrafo?`<p class="lead">${tx(s.parrafo)}</p>`:""}
@@ -1008,6 +1128,7 @@ const RENDER = {
 };
 
 function render(){
+  FICHAS = [];
   const g = DATA.general || {};
   aplicarPaleta(paleta());
   document.title = (g.nombre ? g.nombre.charAt(0) + g.nombre.slice(1).toLowerCase() : "Urobienestar") + (g.descriptor ? " — " + g.descriptor : "");
@@ -1027,6 +1148,7 @@ function render(){
     return `<section class="sec ${alt?"":"alt"}" id="${esc(s.id)}"><div class="wrap">${fn(s,n)}</div></section>`;
   }).join("");
   document.getElementById("pie").textContent = [g.pie, g.ciudad, g.fecha].filter(Boolean).join(" · ");
+  fichaDesdeHash();
 }
 
 /* ============================ PDF ============================ */
